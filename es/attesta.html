@@ -197,7 +197,7 @@
       compras ni siquiera se instala. Marca lo que aplique a tu negocio y el total se actualiza solo.
     </p>
 
-    <div class="builder rv" id="builder" data-base="49" data-currency="$">
+    <div class="builder rv" id="builder" data-base="6500" data-currency="KES ">
       <div class="addon-list">
 
         <div class="addon" style="cursor:default">
@@ -206,50 +206,50 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity:1;transform:none"><path d="M3.5 12.5 9 18 20.5 6"/></svg>
             </span>
             <h4>Attesta Pro</h4>
-            <span class="cost">$49 / año</span>
-            <p class="desc">Enlaces de cobro, referencias de cuenta C2B, el panel de caja independiente, y varios shortcodes o sedes en una instalación. Siempre incluido.</p>
+            <span class="cost">KES 6.500 / año</span>
+            <p class="desc">Enlaces de cobro, referencias de cuenta C2B, el panel de caja independiente, y varios shortcodes o sedes en una instalación. Funciones Pro, actualizaciones y soporte por correo durante 12 meses.</p>
           </div>
         </div>
 
         <label class="addon">
-          <input type="checkbox" data-price="19" data-name="Facturación">
+          <input type="checkbox" data-price="0" data-name="Facturación" disabled>
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h4>Facturación</h4>
-            <span class="cost">+ $19 / año</span>
+            <span class="cost">Aún no a la venta</span>
             <p class="desc">Emisión de facturas con recordatorios por SMS y conciliación mediante M-Pesa Bill Manager.</p>
             <p class="tag"><span class="stamp on-dark wait">El primer añadido</span></p>
           </div>
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="19" data-name="Desembolsos">
+          <input type="checkbox" data-price="0" data-name="Desembolsos" disabled>
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h4>Desembolsos</h4>
-            <span class="cost">+ $19 / año</span>
+            <span class="cost">Aún no a la venta</span>
             <p class="desc">Devoluciones automáticas y pagos a proveedores, sobre M-Pesa B2C.</p>
             <p class="tag"><span class="stamp on-dark build">Previsto</span></p>
           </div>
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="19" data-name="Cobros recurrentes">
+          <input type="checkbox" data-price="0" data-name="Cobros recurrentes" disabled>
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h4>Cobros recurrentes</h4>
-            <span class="cost">+ $19 / año</span>
+            <span class="cost">Aún no a la venta</span>
             <p class="desc">Cuotas y suscripciones cobradas mediante STK programado.</p>
             <p class="tag"><span class="stamp on-dark build">Previsto</span></p>
           </div>
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="29" data-name="Verificación antifraude">
+          <input type="checkbox" data-price="0" data-name="Verificación antifraude" disabled>
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h4>Verificación antifraude</h4>
-            <span class="cost">+ $29 / año</span>
+            <span class="cost">Aún no a la venta</span>
             <p class="desc">Antigüedad del número en la red, detección de cambio de SIM y validación de titularidad antes de enviar.</p>
             <p class="tag"><span class="stamp on-dark build">Previsto</span></p>
           </div>
@@ -262,16 +262,24 @@
         <div class="tally-rows" id="tally-rows"></div>
         <div class="tally-total">
           <span>Al año</span>
-          <span class="amt" id="tally-total">$49</span>
+          <span class="amt" id="tally-total">KES 6,500</span>
         </div>
-        <a class="btn btn-solid" href="FREEMIUS_Attesta_PRO" aria-disabled="true">Todavía no a la venta</a>
-        <p class="note">Attesta sigue en desarrollo. Estos son los precios con los que saldrá — hoy no se cobra nada. Escríbeme para que te avise cuando esté.</p>
+        <form class="form" id="buy-form" method="post" action="https://206-72-199-222.sslip.io/attesta/comprar">
+          <label class="sr-only" for="buy-email">Correo</label>
+          <input id="buy-email" type="email" name="email" required autocomplete="email" placeholder="Correo: allí te llega la licencia">
+          <label class="sr-only" for="buy-name">Nombre del negocio</label>
+          <input id="buy-name" type="text" name="nombre" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Nombre del negocio: va escrito en tu licencia">
+          <label class="sr-only" for="buy-renew">¿Renuevas? Tu clave de licencia actual</label>
+          <input id="buy-renew" type="text" name="renueva" autocomplete="off" spellcheck="false" placeholder="¿Renuevas? Pega tu clave actual (opcional)">
+          <button class="btn btn-solid" type="submit">Comprar Attesta Pro</button>
+        </form>
+        <p class="note">Pagas con M-Pesa o tarjeta a través de Paystack. La licencia dura 12 meses. Cuando acaba, tu sitio sigue cobrando como la versión gratuita hasta que renuevas. Si renuevas antes, el año se suma a tu fecha de fin: no pierdes días. Los añadidos aún no están a la venta.</p>
       </aside>
     </div>
 
     <div class="assurance">
       <p><b>Gratis no es una demo.</b> El ciclo de cobro completo está en la versión gratuita y ahí se queda. Si algún día lo capáramos, perderíamos el único argumento que tenemos.</p>
-      <p><b>Una licencia caducada nunca deja un pago a medias.</b> El bloqueo afecta a activar funciones nuevas, nunca a un cobro que ya está en curso.</p>
+      <p><b>Una licencia caducada nunca deja un pago a medias.</b> Cuando acaba, el sitio funciona como la versión gratuita: los cobros en la tienda, la conciliación y el libro de transacciones siguen. Solo se pausan las pantallas Pro hasta que renuevas.</p>
       <p><b>Solo se instala lo que has pagado.</b> Los añadidos son plugins separados, así que no cargas con código de funciones que nunca compraste.</p>
     </div>
   </div>

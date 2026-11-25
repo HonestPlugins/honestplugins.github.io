@@ -535,3 +535,6 @@ table.cmp tr[hidden] { display: none; }
   .js .rv-d1 { transition-delay: 90ms; } .js .rv-d2 { transition-delay: 180ms; } .js .rv-d3 { transition-delay: 270ms; }
 }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+
+/* Texto solo para lectores de pantalla (etiquetas del formulario de compra). */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

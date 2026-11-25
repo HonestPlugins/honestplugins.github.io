@@ -422,7 +422,7 @@
     var totalEl = document.getElementById('tally-total');
     var countEl = document.getElementById('tally-count');
 
-    var money = function (n) { return CUR + n.toFixed(0); };
+    var money = function (n) { return CUR + Math.round(n).toLocaleString('en-US'); };
 
     function render() {
       var picked = Array.prototype.slice.call(
@@ -445,7 +445,7 @@
       }
 
       var frag = document.createDocumentFragment();
-      frag.appendChild(line('Malipo Pro', BASE));
+      frag.appendChild(line('Attesta Pro', BASE));
       picked.forEach(function (i) {
         var price = Number(i.dataset.price || 0);
         total += price;
