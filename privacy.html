@@ -74,6 +74,10 @@
       <p>Attesta runs on your WordPress installation, and the payment data it handles stays there. We have no access to it.</p>
       <p>Inside it, your customers' phone numbers are stored hashed and displayed masked, for the Kenyan Data Protection Act. The support bundle you can export from the admin screens carries no credentials and no personal data; phone numbers appear masked there too.</p>
 
+      <h2>If you buy Attesta Pro, the plugin checks in once a day</h2>
+      <p>The paid build asks our server, once every twenty-four hours and only from your WordPress admin, whether your licence is still valid. It sends the licence <b>id</b> &mdash; something like <code>L-0007</code> &mdash; and never the key itself.</p>
+      <p>That is the only thing it ever sends us, and if our server does not answer, nothing happens: your site stays on Pro. We only switch the Pro screens off when the server explicitly says the licence was cancelled, which happens when you have been refunded. The free build never makes this call at all.</p>
+
       <h2>Where this all lives</h2>
       <p>The website is hosted on GitHub Pages. Downloads and purchases run on our own server.</p>
 
