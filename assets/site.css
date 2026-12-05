@@ -547,3 +547,20 @@ table.cmp tr[hidden] { display: none; }
 .prose > * + p,
 .prose > * + ul,
 .prose > * + ol { margin-top: 1.35rem; }
+
+/* Un sello que ademas es enlace a la ficha de wordpress.org. Sin subrayado,
+   que partiria el recuadro en dos, y con un realce al pasar por encima para
+   que se vea que se puede pulsar. Solo los verdes enlazan: son los unicos
+   que tienen una pagina publica detras. */
+a.stamp { text-decoration: none; cursor: pointer; transition: background-color .18s ease, border-color .18s ease; }
+a.stamp.pass:hover,
+a.stamp.pass:focus-visible { background: rgba(92,197,47,0.22); }
+a.stamp.on-dark.pass:hover,
+a.stamp.on-dark.pass:focus-visible { background: rgba(92,197,47,0.2); border-color: var(--green); }
+
+/* Las paginas legales solo existen en ingles. El rotulo va traducido y esta
+   marca avisa del cambio de idioma antes de pulsar, sin gritar. */
+.lang-tag {
+  font-size: 0.78em; letter-spacing: 0.08em; opacity: 0.6;
+  border: 1px solid currentColor; border-radius: 3px; padding: 0 0.28em; margin-left: 0.15em;
+}
