@@ -95,6 +95,20 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://honestplugins.github.io/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/privacy.html"/>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://honestplugins.github.io/refunds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/refunds.html"/>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://honestplugins.github.io/services.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/services.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/services.html"/>
@@ -147,5 +161,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/services.html"/>
     <lastmod>2026-08-06</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://honestplugins.github.io/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/terms.html"/>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>
