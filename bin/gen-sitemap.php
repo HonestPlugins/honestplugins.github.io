@@ -25,6 +25,12 @@ foreach ( $rii as $file ) {
 	if ( 0 === strpos( $rel, 'bin/' ) ) {
 		continue;
 	}
+	// El fichero de verificacion de Google es una pagina vacia que solo
+	// existe para que Search Console confirme la propiedad. Listarla manda
+	// al buscador a rastrear una pagina sin contenido.
+	if ( preg_match( '/^google[0-9a-f]+\\.html$/', $rel ) ) {
+		continue;
+	}
 	$paths[] = $rel;
 }
 
