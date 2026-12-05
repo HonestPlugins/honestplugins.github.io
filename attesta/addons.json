@@ -4,7 +4,7 @@
     {
       "id": "facturacion",
       "nombre": "Invoicing",
-      "descripcion": "Issue invoices, chase them by SMS and reconcile what comes in against what was billed.",
+      "descripcion": "Issue invoices, chase them by email and M-Pesa prompt, and reconcile what comes in against what was billed.",
       "version": "0.0.0",
       "precio": "",
       "disponible": false,
@@ -37,7 +37,7 @@
     {
       "id": "antifraude",
       "nombre": "Fraud checks",
-      "descripcion": "How long the number has been on the network, SIM swap, and whether the name matches.",
+      "descripcion": "How long the number has been on the network, and whether its SIM was swapped recently.",
       "version": "0.0.0",
       "precio": "",
       "disponible": false,
