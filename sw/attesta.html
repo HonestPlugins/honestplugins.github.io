@@ -207,7 +207,7 @@
             <span class="mark-box" style="background:var(--blue);border-color:var(--blue)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity:1;transform:none"><path d="M3.5 12.5 9 18 20.5 6"/></svg>
             </span>
-            <h4>Attesta Pro</h4>
+            <h3>Attesta Pro</h3>
             <span class="cost">KES 6,500 / mwaka</span>
             <p class="desc">Viungo vya malipo, kumbukumbu za akaunti za C2B, dashibodi ya kaunta inayojitegemea, na shortcode au matawi mengi katika usakinishaji mmoja. Daima imejumuishwa.</p>
           </div>
@@ -217,7 +217,7 @@
           <input type="checkbox" data-price="0" data-name="Ankara" disabled>
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
-            <h4>Ankara</h4>
+            <h3>Ankara</h3>
             <span class="cost">Bado haiuzwi</span>
             <p class="desc">Kutoa ankara zenye vikumbusho vya SMS na upatanisho kupitia M-Pesa Bill Manager.</p>
             <p class="tag"><span class="stamp on-dark wait">Nyongeza ya kwanza</span></p>
@@ -228,7 +228,7 @@
           <input type="checkbox" data-price="0" data-name="Malipo ya kutoka" disabled>
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
-            <h4>Malipo ya kutoka</h4>
+            <h3>Malipo ya kutoka</h3>
             <span class="cost">Bado haiuzwi</span>
             <p class="desc">Kurejesha pesa kiotomatiki na kulipa wasambazaji, kupitia M-Pesa B2C.</p>
             <p class="tag"><span class="stamp on-dark build">Imepangwa</span></p>
@@ -239,7 +239,7 @@
           <input type="checkbox" data-price="0" data-name="Malipo ya kila mara" disabled>
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
-            <h4>Malipo ya kila mara</h4>
+            <h3>Malipo ya kila mara</h3>
             <span class="cost">Bado haiuzwi</span>
             <p class="desc">Ada na michango ya kila mwezi kupitia STK iliyopangwa.</p>
             <p class="tag"><span class="stamp on-dark build">Imepangwa</span></p>
@@ -250,7 +250,7 @@
           <input type="checkbox" data-price="0" data-name="Uhakiki dhidi ya udanganyifu" disabled>
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
-            <h4>Uhakiki dhidi ya udanganyifu</h4>
+            <h3>Uhakiki dhidi ya udanganyifu</h3>
             <span class="cost">Bado haiuzwi</span>
             <p class="desc">Umri wa namba kwenye mtandao, kugundua kubadilishwa kwa SIM, na kuhakiki umiliki kabla hujatuma bidhaa.</p>
             <p class="tag"><span class="stamp on-dark build">Imepangwa</span></p>
@@ -273,7 +273,11 @@
           <input id="buy-name" type="text" name="nombre" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Jina la biashara: litaandikwa kwenye leseni yako">
           <label class="sr-only" for="buy-renew">Unahuisha? Leseni yako ya sasa</label>
           <input id="buy-renew" type="text" name="renueva" autocomplete="off" spellcheck="false" placeholder="Unahuisha? Bandika leseni yako ya sasa (si lazima)">
-          <button class="btn btn-solid" type="submit">Nunua Attesta Pro</button>
+          <!-- VENTAS APAGADAS. Cuando este la clave de Paystack en el servidor
+               (/salud debe decir ventas=activas), quitar disabled del boton,
+               devolverle el texto de compra y borrar el parrafo .buy-off. -->
+          <button class="btn btn-solid" type="submit" disabled>Bado haiuzwi</button>
+          <p class="buy-off">Toleo la bure liko WordPress.org na linafanya kazi leo. Pro litafunguliwa mara tu mtoa huduma wa malipo atakapomaliza kuwasha akaunti. <a href="#contact">Tuombe tukujulishe</a>.</p>
         </form>
         <p class="note">Lipa kwa M-Pesa au kadi kupitia Paystack. Leseni hudumu miezi 12. Ikiisha, tovuti yako inaendelea kupokea malipo kama toleo la bure hadi uhuishe. Kuhuisha mapema huongeza mwaka kwenye tarehe yako ya sasa. Nyongeza bado hazijaanza kuuzwa.</p>
       </aside>

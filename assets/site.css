@@ -385,7 +385,7 @@ table.cmp tr[hidden] { display: none; }
 .addon input:checked + .box .mark-box { background: var(--blue); border-color: var(--blue); }
 .mark-box svg { width: 12px; height: 12px; color: #04121F; opacity: 0; transform: scale(0.5); transition: opacity 170ms ease, transform 200ms cubic-bezier(0.2,0.9,0.3,1.4); }
 .addon input:checked + .box .mark-box svg { opacity: 1; transform: scale(1); }
-.addon h4 { margin: 0; font-size: 1.12rem; font-weight: 400; letter-spacing: -0.01em; }
+.addon h3 { margin: 0; font-size: 1.12rem; font-weight: 400; letter-spacing: -0.01em; }
 .addon .desc { grid-column: 2; margin: 0; color: var(--on-navy-soft); font-size: 0.96rem; }
 .addon .tag { grid-column: 2; margin: 0.25rem 0 0; }
 .addon .cost { font-family: var(--mono); font-size: 0.82rem; color: var(--on-navy); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
@@ -454,7 +454,7 @@ table.cmp tr[hidden] { display: none; }
 }
 .band-paper .guide-item { background: var(--paper-2); }
 .guide-item:hover { border-color: var(--blue-deep); transform: translateY(-2px); }
-.guide-item h3 { font-size: 1.3rem; font-weight: 400; letter-spacing: -0.015em; margin: 0.5rem 0 0.5rem; }
+.guide-item h2 { font-size: 1.3rem; font-weight: 400; letter-spacing: -0.015em; margin: 0.5rem 0 0.5rem; }
 .guide-item p { margin: 0; color: var(--paper-soft); font-size: 1rem; }
 
 /* ── contact form ─────────────────────────────────────────── */
@@ -564,3 +564,8 @@ a.stamp.on-dark.pass:focus-visible { background: rgba(92,197,47,0.2); border-col
   font-size: 0.78em; letter-spacing: 0.08em; opacity: 0.6;
   border: 1px solid currentColor; border-radius: 3px; padding: 0 0.28em; margin-left: 0.15em;
 }
+
+/* Aviso bajo el boton de compra mientras las ventas estan apagadas. */
+.buy-off { margin: 0.9rem 0 0; font-size: 0.86rem; line-height: 1.55; color: var(--on-navy-soft); }
+.buy-off a { text-decoration: underline; text-underline-offset: 2px; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
