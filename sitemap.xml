@@ -7,7 +7,14 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/aegis.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/aegis.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/aegis.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://honestplugins.github.io/attesta-prestashop.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/attesta-prestashop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/attesta-prestashop.html"/>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -16,7 +23,14 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/attesta.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/attesta.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/attesta.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://honestplugins.github.io/compare-mpesa-plugins.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/compare-mpesa-plugins.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/compare-mpesa-plugins.html"/>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -25,7 +39,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/entrepo.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/entrepo.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/entrepo.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -34,7 +48,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/aegis.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/aegis.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/aegis.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -43,7 +57,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/attesta.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/attesta.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/attesta.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -52,19 +66,19 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/entrepo.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/entrepo.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/entrepo.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://honestplugins.github.io/es/guias/index.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/guias/index.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://honestplugins.github.io/es/guias/plugin-b2b-y-plugin-fiscal.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/guias/plugin-b2b-y-plugin-fiscal.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -73,7 +87,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/index.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/index.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/index.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -82,7 +96,35 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/services.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/services.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/services.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://honestplugins.github.io/guides/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/guides/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/guides/index.html"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://honestplugins.github.io/guides/mpesa-daraja-credentials.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/guides/mpesa-daraja-credentials.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/guides/mpesa-daraja-credentials.html"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://honestplugins.github.io/guides/mpesa-order-on-hold.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/guides/mpesa-order-on-hold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/guides/mpesa-order-on-hold.html"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://honestplugins.github.io/guides/mpesa-stk-result-codes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/guides/mpesa-stk-result-codes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/guides/mpesa-stk-result-codes.html"/>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -91,21 +133,21 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/index.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/index.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/index.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://honestplugins.github.io/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/privacy.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://honestplugins.github.io/refunds.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/refunds.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/refunds.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -114,7 +156,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/services.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/services.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/services.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -123,7 +165,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/aegis.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/aegis.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/aegis.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -132,7 +174,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/attesta.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/attesta.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/attesta.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -141,7 +183,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://honestplugins.github.io/es/entrepo.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/entrepo.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/entrepo.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -150,7 +192,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/index.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/index.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/index.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -159,44 +201,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/services.html"/>
     <xhtml:link rel="alternate" hreflang="sw" href="https://honestplugins.github.io/sw/services.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/services.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://honestplugins.github.io/terms.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://honestplugins.github.io/terms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://honestplugins.github.io/terms.html"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://honestplugins.github.io/attesta-prestashop.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://honestplugins.github.io/compare-mpesa-plugins.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://honestplugins.github.io/guides/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://honestplugins.github.io/guides/mpesa-daraja-credentials.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://honestplugins.github.io/guides/mpesa-order-on-hold.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://honestplugins.github.io/guides/mpesa-stk-result-codes.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.7</priority>
   </url>
 </urlset>
