@@ -38,6 +38,12 @@ jobs:
         with:
           path: .
 
+      # Desde finales de noviembre de 2026 deploy-pages a veces no encuentra el
+      # artefacto recien subido ("No artifacts named github-pages"): incidencia
+      # abierta en actions/deploy-pages. Esperar unos segundos lo evita.
+      - name: Esperar a que el artefacto este disponible
+        run: sleep 20
+
       - name: Desplegar
         id: deployment
         uses: actions/deploy-pages@v4
