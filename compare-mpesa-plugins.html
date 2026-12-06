@@ -141,6 +141,55 @@
 
       <p><strong><a href="https://wordpress.org/plugins/attesta-payments-for-m-pesa/" target="_blank" rel="noopener">Attesta</a></strong> — ours, so judge it the same way. It completes an order only when the callback carries an M-Pesa receipt and an amount that matches, and a job runs every minute to ask Safaricom about anything still unresolved, which is the fourth column. It sends no usage data anywhere.</p>
 
+      <h2>What the paid versions cost, and what the money buys</h2>
+
+      <p>Two of these are businesses with a price list. We opened both on 6 December 2026 and this is what they ask for, in their own words and their own currency.</p>
+
+    </article>
+
+    <div class="table-scroll rv">
+      <table class="cmp prices">
+        <thead><tr>
+          <th scope="col">Plugin</th>
+          <th scope="col">What it costs</th>
+          <th scope="col">What the payment unlocks</th>
+        </tr></thead>
+        <tbody>
+          <tr class="mine"><td><strong>Attesta</strong></td>
+            <td>KES 6,500 / year</td>
+            <td>Payment links, C2B account references, a standalone till panel and several shortcodes. The receipt check and the reconciliation are in the free build and stay there.</td></tr>
+
+          <tr><td><strong>M-Pesa(Kenya) Checkout</strong><span class="sub">800 installs</span></td>
+            <td>KSh 5,000 / year<br>or KSh 20,000 once<br><span class="sub">one domain</span></td>
+            <td>Their own page: "Callback processing is also done by the pro version" and "the pro version also updates the status of the order after a successful payment". Also the Till / Pay Bill identifier type.</td></tr>
+
+          <tr><td><strong>Finachub Mobile Money</strong><span class="sub">100 installs</span></td>
+            <td>KES 600 / month<br>or KES 6,900 / year</td>
+            <td>Automated confirmations, a transaction dashboard, CSV export, sandbox mode and "dynamic status polling". The free tier is manual confirmation only.</td></tr>
+
+          <tr><td><strong>Paytalk Lipa Na Mpesa</strong><span class="sub">20 installs</span></td>
+            <td>KES 3,500 per integration<span class="sub">STK Push; their page does not say whether it recurs</span></td>
+            <td>Not a plugin licence: it is their integration fee, and the plugin then runs against your Paytalk account.</td></tr>
+
+          <tr><td><strong>TK Paybill and Till</strong><span class="sub">40 installs</span></td>
+            <td>Free</td>
+            <td>No paid tier at all. The code is on GitHub.</td></tr>
+
+          <tr><td><strong>Marupurupu Checkout</strong><span class="sub">10 installs</span></td>
+            <td>Free</td>
+            <td>No paid tier at all. The code is on GitHub.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <article class="prose">
+
+      <p>Put the two tables side by side and the awkward part is not ours. <strong>What the two commercial plugins charge for is what Attesta does in the free build.</strong> Marking the order paid once the real receipt arrives is the pro feature at M-Pesa(Kenya) Checkout, at KSh 5,000 a year or KSh 20,000 once. Going back to ask Safaricom when the callback is lost is "dynamic status polling" at Finachub, inside a KES 6,900 a year subscription. Neither is a trick: that work is worth paying for. We just think a shop should not have to pay to be told whether it was paid.</p>
+
+      <p>Attesta Pro costs KES 6,500 a year and none of it is about getting paid correctly. It sells payment links, C2B account references and a till panel — things a shop wants once the payments themselves are already right.</p>
+
+      <p>And the honest other half: <strong>TK Paybill and Marupurupu cost nothing and have no paid tier</strong>. Against those two there is no price argument to make. They confirm against the receipt and check the amount exactly as we do, and the only thing they do not do is go and ask Safaricom when the callback never arrives.</p>
+
       <h2>What we left out, and why</h2>
 
       <p>Two plugins come up in a search for "M-Pesa" and are not in the table because they are not for Kenya: <em>Payment Gateway - Mpesa for WooCommerce</em> and <em>Payment Gateway for M-PESA Open API</em> are built for Vodacom's M-Pesa Open API, with the Mozambique country code hard-coded. <em>BizPay Lipa na Mpesa</em> goes to KCB's Buni platform, and the STK endpoint in the published build points at KCB's UAT (test) host. Aggregators with much wider reach — Paystack, Flutterwave, IntaSend, Kopo Kopo — are a different decision altogether: you are choosing a payment company, not a Daraja integration.</p>

@@ -299,6 +299,12 @@ table.cmp td:first-child { font-size: 1rem; }
 /* Matriz de varias columnas: la de Attesta frente a la competencia. La
    base .cmp centra solo las columnas 2 y 3, que valen para Free/Pro. */
 table.cmp.wide { min-width: 52rem; }
+/* Tabla de precios: texto en las tres columnas, nada que centrar. */
+table.cmp.prices { min-width: 46rem; }
+table.cmp.prices th, table.cmp.prices td { text-align: left; width: auto; }
+table.cmp.prices td:nth-child(2) { white-space: nowrap; font-family: var(--mono); font-size: 0.95rem; }
+table.cmp.prices tbody tr.mine { background: rgba(92,197,47,0.07); }
+table.cmp.prices tbody tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--green); }
 
 table.cmp.wide thead th:not(:first-child),
 table.cmp.wide td:not(:first-child) { text-align: center; width: auto; }
