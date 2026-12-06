@@ -60,7 +60,10 @@
       enviado: 'Thanks — your message has been sent. You will get a real answer, usually within a day.',
       errorServidor: '. Please try again in a moment.',
       errorRed: 'Could not reach the server. Check your connection and try again.',
-      sinConfigurar: 'This form is not connected yet. Set the access key in assets/site.js.'
+      sinConfigurar: 'This form is not connected yet. Set the access key in assets/site.js.',
+      compraEnviada: 'Received. We will check the payment and email your licence key, usually within a few hours.',
+      codigoMal: 'The M-Pesa code is 10 letters and numbers, as it appears in the SMS.',
+      faltanDatos: 'Please fill in the code, the phone number, your email and the business name.'
     },
     es: {
       selloExport: 'Exportación · 0 %',
@@ -82,7 +85,10 @@
       enviado: 'Gracias — tu mensaje se ha enviado. Recibirás una respuesta de verdad, normalmente en un día.',
       errorServidor: '. Inténtalo otra vez en un momento.',
       errorRed: 'No se ha podido contactar con el servidor. Comprueba tu conexión e inténtalo de nuevo.',
-      sinConfigurar: 'Este formulario aún no está conectado. Pon la clave de acceso en assets/site.js.'
+      sinConfigurar: 'Este formulario aún no está conectado. Pon la clave de acceso en assets/site.js.',
+      compraEnviada: 'Recibido. Comprobamos el pago y te enviamos la clave por correo, normalmente en unas horas.',
+      codigoMal: 'El código de M-Pesa son 10 letras y números, tal como aparece en el SMS.',
+      faltanDatos: 'Rellena el código, el teléfono, tu correo y el nombre del negocio.'
     },
     sw: {
       selloExport: 'Nje ya EU · 0 %',
@@ -104,7 +110,10 @@
       enviado: 'Asante — ujumbe wako umetumwa. Utapata jibu la kweli, mara nyingi ndani ya siku moja.',
       errorServidor: '. Tafadhali jaribu tena baada ya muda mfupi.',
       errorRed: 'Imeshindikana kufikia seva. Angalia mtandao wako kisha ujaribu tena.',
-      sinConfigurar: 'Fomu hii bado haijaunganishwa. Weka ufunguo katika assets/site.js.'
+      sinConfigurar: 'Fomu hii bado haijaunganishwa. Weka ufunguo katika assets/site.js.',
+      compraEnviada: 'Imepokelewa. Tutakagua malipo na kukutumia ufunguo wa leseni kwa barua pepe, mara nyingi ndani ya saa chache.',
+      codigoMal: 'Msimbo wa M-Pesa una herufi na namba 10, kama ulivyo kwenye SMS.',
+      faltanDatos: 'Tafadhali jaza msimbo, namba ya simu, barua pepe na jina la biashara.'
     }
   };
 
@@ -453,6 +462,9 @@
       });
 
       rows.replaceChildren(frag);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-pay-amount]'), function (el) {
+        el.textContent = money(total);
+      });
       countEl.textContent = picked.length === 0
         ? T.soloPro
         : picked.length + (picked.length === 1 ? T.unAddon : T.variosAddons);
@@ -480,6 +492,77 @@
 
     root.addEventListener('change', render);
     render();
+  })();
+
+  /* ── 5b. Compra manual por Pochi la Biashara (attesta.html) ──
+     No hay pasarela: el cliente paga a Pochi y nos manda aquí el
+     código de M-Pesa. Llega por Web3Forms al mismo correo que el
+     formulario de contacto, y la licencia se emite a mano. */
+  (function buyForm() {
+    var form = document.getElementById('buy-form');
+    var root = document.getElementById('builder');
+    if (!form || !root) return;
+
+    var status = document.getElementById('buy-status');
+    var button = form.querySelector('button[type="submit"]');
+    var CUR = root.dataset.currency || '';
+
+    function say(text, kind) {
+      status.textContent = text;
+      status.className = 'form-status' + (kind ? ' ' + kind : '');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (form.querySelector('input[name="botcheck"]').checked) {
+        say(T.compraEnviada, 'ok');
+        form.reset();
+        return;
+      }
+
+      var data = Object.fromEntries(new FormData(form).entries());
+      delete data.botcheck;
+      data.mpesa_code = (data.mpesa_code || '').trim().toUpperCase();
+
+      if (!data.mpesa_code || !data.phone || !data.email || !data.business || !form.checkValidity()) {
+        say(/^[A-Z0-9]{10}$/.test(data.mpesa_code) || !data.mpesa_code ? T.faltanDatos : T.codigoMal, 'bad');
+        return;
+      }
+
+      var picked = Array.prototype.map.call(
+        root.querySelectorAll('input[type="checkbox"]:checked'),
+        function (i) { return i.dataset.name + ' (' + CUR + Number(i.dataset.price || 0).toLocaleString('en-US') + ')'; }
+      );
+      var total = Number(document.getElementById('tally-total').dataset.value || root.dataset.base || 0);
+
+      data.products = ['Attesta Pro (' + CUR + Number(root.dataset.base || 0).toLocaleString('en-US') + ')'].concat(picked).join(', ');
+      data.total = CUR + total.toLocaleString('en-US');
+      data.language = IDIOMA;
+      data.access_key = CONTACT.ACCESS_KEY;
+      data.subject = 'Attesta purchase — Pochi — ' + data.total + ' — ' + data.business;
+      data.from_name = 'Attesta checkout';
+
+      button.disabled = true;
+      say(T.enviando);
+
+      fetch(CONTACT.ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+        .then(function (r) {
+          if (r.success) {
+            form.reset();
+            say(T.compraEnviada, 'ok');
+          } else {
+            say((r.message || 'Error') + T.errorServidor, 'bad');
+          }
+        })
+        .catch(function () { say(T.errorRed, 'bad'); })
+        .then(function () { button.disabled = false; });
+    });
   })();
 
 })();

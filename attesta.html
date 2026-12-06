@@ -16,12 +16,14 @@
      CAMBIAR ANTES DE PUBLICAR:
        El formulario se configura en assets/site.js (constante CONTACT).
        "WPORG_Attesta"           → URL del repositorio cuando se publique
-     COMPRA: el formulario #buy-form envía a /attesta/comprar del servidor
-       de entregas (malipo/servidor/ventas.mjs), que cobra con Paystack.
-       Licencia de 12 meses; el campo "renueva" alarga la actual.
-       El PRECIO lo fija el servidor (PRECIO_PRO_KES); data-base del
-       div#builder solo lo ENSEÑA. Si cambias uno, cambia el otro.
-     Los añadidos no están a la venta: sus casillas van disabled.
+     COMPRA (06/12/2026): pago MANUAL a Pochi la Biashara 0769 951 723.
+       El cliente envia el total y rellena #buy-form con el codigo de
+       M-Pesa; assets/site.js lo manda a Web3Forms (el mismo correo que
+       el formulario de contacto). La licencia se emite a mano con
+       node bin/licencia.mjs emitir, tras ver el pago en el movil.
+       Precios: data-base del div#builder (Pro) y data-price de cada
+       casilla. Si cambias uno, cambia tambien addons.json.
+       Desembolsos sigue disabled hasta tener los certificados B2C.
      ═══════════════════════════════════════════════════════════════ -->
 <script type="application/ld+json">
 {
@@ -112,7 +114,7 @@
       </p>
       <div class="hero-cta up up-4">
         <a class="stamp on-dark pass" href="https://wordpress.org/plugins/attesta-payments-for-m-pesa/" target="_blank" rel="noopener">Free build at WordPress.org</a>
-        <span class="stamp on-dark build">Version 1.0.0</span>
+        <span class="stamp on-dark build">Version 1.0.1</span>
       </div>
     </div>
   </div>
@@ -134,7 +136,7 @@
           <span>Pay Bill &amp; Till</span>
           <span>WooCommerce</span>
           <span>Kenya DPA 2019</span>
-          <span>Version 1.0.0</span>
+          <span>Version 1.0.1</span>
         </p>
       </div>
       <dl class="spec">
@@ -238,11 +240,11 @@
         </div>
 
         <label class="addon">
-          <input type="checkbox" data-price="0" data-name="Invoicing" disabled>
+          <input type="checkbox" data-price="4500" data-name="Invoicing">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Invoicing</h3>
-            <span class="cost">Not on sale yet</span>
+            <span class="cost">KES 4,500 / year</span>
             <p class="desc">Issue invoices, chase them by email and M-Pesa prompt, and reconcile what comes in against what was billed.</p>
             <p class="tag"><span class="stamp on-dark pass">Ready</span></p>
           </div>
@@ -253,31 +255,31 @@
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Disbursements</h3>
-            <span class="cost">Not on sale yet</span>
-            <p class="desc">Automatic refunds and payouts to suppliers, over M-Pesa B2C.</p>
-            <p class="tag"><span class="stamp on-dark pass">Ready</span></p>
+            <span class="cost">KES 5,000 / year · opening soon</span>
+            <p class="desc">Automatic refunds and payouts to suppliers, over M-Pesa B2C. Safaricom charges its own B2C fee on each payout, from your funded account.</p>
+            <p class="tag"><span class="stamp on-dark build">Soon</span></p>
           </div>
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="0" data-name="Recurring payments" disabled>
+          <input type="checkbox" data-price="6000" data-name="Recurring payments">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Recurring payments</h3>
-            <span class="cost">Not on sale yet</span>
+            <span class="cost">KES 6,000 / year</span>
             <p class="desc">Dues and subscriptions collected through scheduled STK prompts.</p>
             <p class="tag"><span class="stamp on-dark pass">Ready</span></p>
           </div>
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="0" data-name="Fraud checks" disabled>
+          <input type="checkbox" data-price="4000" data-name="Fraud checks">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Fraud checks</h3>
-            <span class="cost">Not on sale yet</span>
-            <p class="desc">Number age on the network and SIM-swap detection before you ship.</p>
-            <p class="tag"><span class="stamp on-dark build">Planned</span></p>
+            <span class="cost">KES 4,000 / year</span>
+            <p class="desc">Number age on the network and SIM-swap detection before you ship. Safaricom bills each check to your Daraja account: about KES 1.20 per SIM-swap check and about KES 4 per number-age check.</p>
+            <p class="tag"><span class="stamp on-dark pass">Ready</span></p>
           </div>
         </label>
 
@@ -290,20 +292,27 @@
           <span>Per year</span>
           <span class="amt" id="tally-total">KES 6,500</span>
         </div>
-        <form class="form" id="buy-form" method="post" action="https://178-162-254-12.sslip.io/attesta/comprar">
+        <div class="pochi">
+          <p class="pochi-step"><b>1.</b> Send <b class="pay-amt" data-pay-amount>KES 6,500</b> with M-Pesa: <i>Lipa na M-Pesa → Pochi la Biashara</i>, number <b class="pochi-num">0769 951 723</b>.</p>
+          <p class="pochi-step"><b>2.</b> Fill in the form with the code from your M-Pesa SMS.</p>
+        </div>
+        <form class="form" id="buy-form" novalidate>
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="sr-only" for="buy-code">M-Pesa code</label>
+          <input id="buy-code" type="text" name="mpesa_code" required pattern="[A-Za-z0-9]{10}" maxlength="10" autocomplete="off" spellcheck="false" placeholder="M-Pesa code, e.g. TKA1B2C3D4">
+          <label class="sr-only" for="buy-phone">Phone number that paid</label>
+          <input id="buy-phone" type="tel" name="phone" required minlength="9" maxlength="16" autocomplete="tel" placeholder="Phone number that paid">
           <label class="sr-only" for="buy-email">Email</label>
           <input id="buy-email" type="email" name="email" required autocomplete="email" placeholder="Email: your licence is sent here">
           <label class="sr-only" for="buy-name">Business name</label>
-          <input id="buy-name" type="text" name="nombre" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Business name: written into your licence">
+          <input id="buy-name" type="text" name="business" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Business name: written into your licence">
           <label class="sr-only" for="buy-renew">Renewing? Your current licence key</label>
-          <input id="buy-renew" type="text" name="renueva" autocomplete="off" spellcheck="false" placeholder="Renewing? Paste your current key (optional)">
-          <!-- VENTAS APAGADAS. Cuando este la clave de Paystack en el servidor
-               (/salud debe decir ventas=activas), quitar disabled del boton,
-               devolverle el texto de compra y borrar el parrafo .buy-off. -->
-          <button class="btn btn-solid" type="submit" disabled>Not on sale yet</button>
-          <p class="buy-off">The free build is at WordPress.org and works today. Pro opens as soon as our payment provider finishes activating the account. <a href="#contact">Ask us to tell you when</a>.</p>
+          <input id="buy-renew" type="text" name="renewal_key" autocomplete="off" spellcheck="false" placeholder="Renewing? Paste your current key (optional)">
+          <button class="btn btn-solid" type="submit">Send payment details</button>
+          <p class="form-status" id="buy-status" role="status" aria-live="polite"></p>
         </form>
-        <p class="note">Pay with M-Pesa or card through Paystack. The licence lasts 12 months. When it ends, your site keeps taking payments as the free build until you renew. Renewing early adds the year to your current end date, so you lose no days. Add-ons are not on sale yet.</p>
+        <p class="note">We check each payment by hand and email your licence key, usually within a few hours and always within one business day. The licence lasts 12 months. When it ends, your site keeps taking payments as the free build until you renew. Renewing early adds the year to your current end date, so you lose no days.</p>
+        <p class="note"><b>Safaricom paperwork is included.</b> We handle the go-live and certificate steps with Safaricom for you. You pay only this subscription plus whatever Safaricom itself charges your account: the usual M-Pesa tariff on payments you receive, the B2C fee on each payout, and a small fee per fraud check.</p>
       </aside>
     </div>
 

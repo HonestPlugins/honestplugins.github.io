@@ -569,3 +569,11 @@ a.stamp.on-dark.pass:focus-visible { background: rgba(92,197,47,0.2); border-col
 .buy-off { margin: 0.9rem 0 0; font-size: 0.86rem; line-height: 1.55; color: var(--on-navy-soft); }
 .buy-off a { text-decoration: underline; text-underline-offset: 2px; }
 .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.pochi { border: 1px dashed var(--card-line); border-radius: var(--r); padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.pochi-step { margin: 0; font-size: 0.93rem; line-height: 1.5; color: var(--on-navy-soft); }
+.pochi-step b { color: var(--on-navy); }
+.pochi-num, .pay-amt { font-family: var(--mono); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.pochi-num { font-size: 1.05rem; letter-spacing: 0.03em; }
+.tally .form-status { color: var(--on-navy-soft); }
+.tally .form-status.ok { color: var(--green); }
+.tally .form-status.bad { color: #FF9B9B; }

@@ -5,19 +5,19 @@
       "id": "facturacion",
       "nombre": "Invoicing",
       "descripcion": "Issue invoices, chase them by email and M-Pesa prompt, and reconcile what comes in against what was billed.",
-      "version": "0.0.0",
-      "precio": "",
-      "disponible": false,
+      "version": "1.0.0",
+      "precio": "KES 4,500 / year",
+      "disponible": true,
       "comprar": "https://honestplugins.github.io/attesta.html",
       "package": "https://178-162-254-12.sslip.io/attesta/descargar?producto=facturacion",
-      "firma": ""
+      "firma": "OWksDpltar47D-ESpvRSE-OTZ78Kmyudg9KrZuZbkCeHmiCClcTK3jJaGPgNkV42l6T2bnXkx4E2Fwrd3uFHDg"
     },
     {
       "id": "desembolsos",
       "nombre": "Payouts",
-      "descripcion": "Automatic refunds and supplier payments over M-Pesa B2C.",
+      "descripcion": "Automatic refunds and supplier payments over M-Pesa B2C. Safaricom charges its own B2C fee per payment from your funded account.",
       "version": "0.0.0",
-      "precio": "",
+      "precio": "KES 5,000 / year",
       "disponible": false,
       "comprar": "https://honestplugins.github.io/attesta.html",
       "package": "https://178-162-254-12.sslip.io/attesta/descargar?producto=desembolsos",
@@ -27,23 +27,23 @@
       "id": "recurrentes",
       "nombre": "Recurring payments",
       "descripcion": "Instalments and subscriptions through scheduled STK prompts.",
-      "version": "0.0.0",
-      "precio": "",
-      "disponible": false,
+      "version": "1.0.0",
+      "precio": "KES 6,000 / year",
+      "disponible": true,
       "comprar": "https://honestplugins.github.io/attesta.html",
       "package": "https://178-162-254-12.sslip.io/attesta/descargar?producto=recurrentes",
-      "firma": ""
+      "firma": "f0_oIHedBx2oKFaKkWXED4XFejlH2FJDYykTBGOFY9rZOI_JJw6K3KpFS1X2QWsJgL2qvDg-dnmhQBMKA28bDg"
     },
     {
       "id": "antifraude",
       "nombre": "Fraud checks",
-      "descripcion": "How long the number has been on the network, and whether its SIM was swapped recently.",
-      "version": "0.0.0",
-      "precio": "",
-      "disponible": false,
+      "descripcion": "How long the number has been on the network, and whether its SIM was swapped recently. Safaricom bills each check to your Daraja account (about KES 1.20 for SIM swap, about KES 4 for age on network).",
+      "version": "1.0.0",
+      "precio": "KES 4,000 / year",
+      "disponible": true,
       "comprar": "https://honestplugins.github.io/attesta.html",
       "package": "https://178-162-254-12.sslip.io/attesta/descargar?producto=antifraude",
-      "firma": ""
+      "firma": "-m_YpG20zOo8TYY3PdGgvaqxacZOjcEXZIFau8mG62vi1-CQhej5An_9krBrPlNE1qisfyobwEc6dT535DtqCw"
     }
   ]
 }

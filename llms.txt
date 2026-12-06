@@ -67,11 +67,15 @@ features, never to the runtime of what was already configured.
 - [Product page](https://honestplugins.github.io/attesta.html): specification,
   free-versus-Pro table, and an interactive add-on price builder.
 
-Version 1.0.0. Requires WordPress 6.4+, PHP 7.4+ and WooCommerce for the
+Version 1.0.1. Requires WordPress 6.4+, PHP 7.4+ and WooCommerce for the
 checkout path. Free build published at
 https://wordpress.org/plugins/attesta-payments-for-m-pesa/.
-Pro is KES 6,500 per year, **not on sale yet**: the payment provider is still
-being activated. The free build is complete and usable today.
+Pro is KES 6,500 per year. Add-ons per year: invoicing KES 4,500, recurring
+payments KES 6,000, fraud checks KES 4,000; disbursements (KES 5,000) opens
+soon. Payment is by M-Pesa to Pochi la Biashara 0769 951 723; the licence is
+emailed after a manual check. Safaricom paperwork is included; the buyer pays
+only the subscription plus Safaricom's own charges (M-Pesa tariff, B2C fees,
+per-check fees for fraud checks). The free build is complete and usable today.
 
 **What it does.** Accepts M-Pesa through Safaricom's Daraja API, with Pay Bill
 and Till. An order is marked paid only against a real M-Pesa receipt with a
@@ -84,9 +88,9 @@ with Kenya's Data Protection Act 2019. Daraja credentials are stored encrypted.
 **Free versus paid.** The entire payment cycle is in the free tier and stays
 there. Pro adds payment links (charging over WhatsApp, SMS or an invoice with no
 online shop), C2B account references, a standalone till panel that works without
-WooCommerce, and several shortcodes or branches on one installation. Planned
-add-ons, sold separately: invoicing, disbursements, recurring payments and fraud
-checks.
+WooCommerce, and several shortcodes or branches on one installation. Add-ons,
+sold separately: invoicing, recurring payments, fraud checks and (soon)
+disbursements.
 
 ## Aegis Security — hardening and malware detection for WordPress
 
