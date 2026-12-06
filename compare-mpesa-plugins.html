@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M-Pesa plugins for WooCommerce, compared by reading the code | Honest Plugins</title>
+<meta name="description" content="Every free M-Pesa plugin for WooCommerce in the WordPress directory, checked against the one question that decides whether you lose money: does it mark the order paid against a real M-Pesa receipt, or against 'request accepted'? Checked 6 December 2026.">
+<link rel="canonical" href="https://honestplugins.github.io/compare-mpesa-plugins.html">
+<script>document.documentElement.className+=' js';</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="shell">
+    <a class="lockup" href="index.html">
+      <svg class="mark" viewBox="0 0 64 74" role="img" aria-label="Honest Plugins — home">
+        <defs><clipPath id="hp"><path d="M12 10h40a4 4 0 0 1 4 4v25c0 14-10 22-24 29C18 61 8 53 8 39V14a4 4 0 0 1 4-4Z"/></clipPath></defs>
+        <rect x="19" y="0" width="5.5" height="12" rx="2.75" fill="#2A5580"/>
+        <rect x="39.5" y="0" width="5.5" height="12" rx="2.75" fill="#2A5580"/>
+        <g clip-path="url(#hp)">
+          <rect x="0" y="0" width="32" height="74" fill="#2A5580"/>
+          <rect x="32" y="0" width="32" height="74" fill="#1C8DF2"/>
+          <circle cx="22" cy="28" r="4.5" fill="#1C8DF2" opacity="0.55"/>
+          <circle cx="27" cy="48" r="3" fill="#1C8DF2" opacity="0.4"/>
+        </g>
+        <path d="M17 36.5 26.5 46 47 25.5" fill="none" stroke="#5CC52F" stroke-width="8" stroke-linecap="square"/>
+      </svg>
+      <p class="wordmark">Honest <b>Plugins</b></p>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="entrepo.html">Entrepo</a>
+      <a href="attesta.html">Attesta</a>
+      <a href="aegis.html">Aegis</a>
+      <a href="services.html">Services</a>
+      <a href="guides/index.html">Guides</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-green" href="https://wordpress.org/plugins/attesta-payments-for-m-pesa/" target="_blank" rel="noopener">Download Attesta free</a>
+    </div>
+  </div>
+</div>
+
+<header class="stage short">
+  <div class="shell">
+    <p class="data crumb up up-1"><a href="index.html">Honest Plugins</a> <span>/</span> <a href="attesta.html">Attesta</a> <span>/</span> Compared</p>
+    <div class="article-head up up-2">
+      <h1>M-Pesa plugins for WooCommerce, compared by reading the code</h1>
+      <p class="article-meta">6 December 2026 &middot; M-Pesa &middot; Comparison</p>
+    </div>
+  </div>
+</header>
+
+<main class="band-paper">
+  <div class="shell">
+    <article class="prose">
+
+      <p class="lead">We wrote one of these, so read this with that in mind. That is also why every line below points at a file you can open yourself: we downloaded each plugin's current free build from the WordPress directory on 6 December 2026 and read the code. Nothing here comes from a marketing page.</p>
+
+      <h2>The question that decides it</h2>
+
+      <p>When a customer pays with M-Pesa, two different things can happen and they look identical from the shop:</p>
+
+      <ul>
+        <li><strong>Safaricom accepts the request.</strong> The prompt is on its way to the phone. Nobody has paid anything yet.</li>
+        <li><strong>Safaricom confirms the payment.</strong> There is an M-Pesa receipt number and an amount.</li>
+      </ul>
+
+      <p>A plugin that treats the first as the second will mark orders paid that were never paid. And a plugin that only listens for Safaricom's callback will miss payments whenever that callback is lost — a timeout, a redirect, a few minutes of downtime — and real money then sits in your Pay Bill against an order that still says unpaid.</p>
+
+      <p>So the table asks four things, and nothing about looks or features.</p>
+
+      <h2>What we found</h2>
+
+    </article>
+
+    <div class="table-scroll rv">
+      <table class="cmp wide">
+        <thead><tr>
+          <th scope="col">Plugin</th>
+          <th scope="col">Straight to Safaricom</th>
+          <th scope="col">Paid only against a real receipt</th>
+          <th scope="col">Checks the amount matches</th>
+          <th scope="col">Asks Safaricom if the callback never arrives</th>
+        </tr></thead>
+        <tbody>
+          <tr class="mine"><td><strong>Attesta</strong> 1.0.2<span class="sub">Ours. Fewer than 10 installs — the newest here by a wide margin.</span></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td></tr>
+
+          <tr><td><strong>M-Pesa(Kenya) Checkout for Woocommerce</strong> 1.0.0<span class="sub">800 installs &middot; updated 2 March 2026 &middot; the most used of them all</span></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><span class="nope"></span></td>
+            <td><span class="nope"></span></td>
+            <td><span class="nope"></span></td></tr>
+
+          <tr><td><strong>Finachub Mobile Money Checkout</strong> 2.0.3<span class="sub">100 installs &middot; updated 10 August 2026</span></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><span class="nope"></span></td>
+            <td><span class="nope"></span></td>
+            <td><span class="nope"></span></td></tr>
+
+          <tr><td><strong>TK Paybill and Till Checkout for M-Pesa</strong> 2.2.0<span class="sub">40 installs &middot; updated 26 August 2026</span></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><span class="nope"></span></td></tr>
+
+          <tr><td><strong>Paytalk Lipa Na Mpesa</strong> 3.2.0<span class="sub">20 installs &middot; updated 27 November 2026</span></td>
+            <td><span class="nope"></span></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><span class="nope"></span></td>
+            <td><span class="nope"></span></td></tr>
+
+          <tr><td><strong>Marupurupu Checkout for M-Pesa</strong> 1.6.3<span class="sub">10 installs &middot; updated 29 September 2026</span></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M3.5 12.5 9 18 20.5 6"/></svg></td>
+            <td><span class="nope"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <article class="prose">
+
+
+      <h2>Where each mark comes from</h2>
+
+      <p><strong><a href="https://wordpress.org/plugins/woo-m-pesa-payment-gateway/" target="_blank" rel="noopener">M-Pesa(Kenya) Checkout for Woocommerce</a></strong> — the whole plugin is one 862-line PHP file, and <code>payment_complete()</code> does not appear in it once. When Safaricom accepts the STK request it replies to the browser with "Request accepted for processing, check your phone to enter M-PESA pin", and that is where it ends. Nothing listens for the confirmation, so no order is ever marked paid by the plugin. It is the most installed of the group and was last updated in March 2026.</p>
+
+      <p><strong><a href="https://wordpress.org/plugins/finachub-checkout-for-m-pesa/" target="_blank" rel="noopener">Finachub Mobile Money Checkout</a></strong> — the free build puts the order <code>on-hold</code> and leaves it there. We are not inferring this: the plugin's own settings screen says, next to the callback URL, "The free version does not process callbacks for automatic order completion." Automatic completion is their paid tier. It also supports Airtel and MTN, which the others do not.</p>
+
+      <p><strong><a href="https://wordpress.org/plugins/tk-paybill-and-till-checkout-for-mpesa/" target="_blank" rel="noopener">TK Paybill and Till Checkout for M-Pesa</a></strong> — does the important part properly. It reads <code>MpesaReceiptNumber</code> out of the callback, compares the paid amount against the amount it requested, and only then completes the order. It also ignores Safaricom's duplicate callbacks. What it has no answer for is the callback that never arrives: there is no scheduled job and no call to Safaricom's query endpoint.</p>
+
+      <p><strong><a href="https://wordpress.org/plugins/paytalk-lipa-na-mpesa/" target="_blank" rel="noopener">Paytalk Lipa Na Mpesa</a></strong> — not a direct Daraja integration. It asks for a Paytalk API username and transaction key, not your Safaricom credentials, so your payments go through Paytalk's service and whatever terms come with it. That can be exactly what a shop wants; it is a different arrangement, not a worse one, and it is the reason for the dash in the first column.</p>
+
+      <p><strong><a href="https://wordpress.org/plugins/marupurupu-checkout-for-mpesa/" target="_blank" rel="noopener">Marupurupu Checkout for M-Pesa</a></strong> — also does the receipt and the amount properly. The near miss is the last column: it contains a working <code>query_stk_status()</code> that calls Safaricom's query endpoint, and nothing in the plugin ever calls it. Its only scheduled jobs are a weekly heartbeat and a daily statistics upload to a third-party telemetry endpoint, which is worth knowing before you install it on a shop.</p>
+
+      <p><strong><a href="https://wordpress.org/plugins/attesta-payments-for-m-pesa/" target="_blank" rel="noopener">Attesta</a></strong> — ours, so judge it the same way. It completes an order only when the callback carries an M-Pesa receipt and an amount that matches, and a job runs every minute to ask Safaricom about anything still unresolved, which is the fourth column. It sends no usage data anywhere.</p>
+
+      <h2>What we left out, and why</h2>
+
+      <p>Two plugins come up in a search for "M-Pesa" and are not in the table because they are not for Kenya: <em>Payment Gateway - Mpesa for WooCommerce</em> and <em>Payment Gateway for M-PESA Open API</em> are built for Vodacom's M-Pesa Open API, with the Mozambique country code hard-coded. <em>BizPay Lipa na Mpesa</em> goes to KCB's Buni platform, and the STK endpoint in the published build points at KCB's UAT (test) host. Aggregators with much wider reach — Paystack, Flutterwave, IntaSend, Kopo Kopo — are a different decision altogether: you are choosing a payment company, not a Daraja integration.</p>
+
+      <h2>Where Attesta is the weaker choice</h2>
+
+      <p>It is the newest plugin here and has the fewest installs by a long way. The others have been running in real shops for longer, and that is a real argument against us that no feature table can answer. If you want M-Pesa plus Airtel and MTN in one plugin, Finachub covers what we do not. And if your shop already takes payments happily through an aggregator, nothing in this table is a reason to change.</p>
+
+      <h2>How to check any of this yourself</h2>
+
+      <p>Download the plugin from its WordPress.org page and search its PHP for three things: <code>payment_complete</code> (does it ever mark the order paid?), <code>MpesaReceiptNumber</code> (does it read the receipt?) and <code>stkpushquery</code> together with <code>wp_schedule_event</code> (does anything go and ask Safaricom later?). That is the entire method behind the table. Versions checked are the ones listed in each row; a plugin updated after 6 December 2026 may well have fixed what is marked here, and we would rather hear about it than be right.</p>
+
+      <p><a class="stamp pass" href="https://wordpress.org/plugins/attesta-payments-for-m-pesa/" target="_blank" rel="noopener">Free build at WordPress.org</a></p>
+
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="shell">
+    <p class="data"><a href="index.html">Honest Plugins</a> — WordPress &amp; WooCommerce</p>
+    <p class="data"><a href="entrepo.html">Entrepo</a> · <a href="aegis.html">Aegis Security</a></p>
+    <p class="data">
+      <a href="terms.html">Terms of sale</a> ·
+      <a href="refunds.html">Refund policy</a> ·
+      <a href="privacy.html">Privacy</a>
+    </p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
