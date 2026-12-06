@@ -74,6 +74,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .btn-solid { background: var(--blue); color: #04121F; }
 .btn-solid:hover { background: var(--blue-lift); transform: translateY(-1px); box-shadow: 0 10px 26px -12px rgba(28,141,242,0.85); }
+.btn-green { background: var(--green); color: #04121F; }
+.btn-green:hover { background: #6FD943; transform: translateY(-1px); box-shadow: 0 10px 26px -12px rgba(92,197,47,0.85); }
 .btn-ghost { border-color: var(--navy-rule); color: var(--on-navy); background: transparent; }
 .btn-ghost:hover { border-color: var(--blue); background: rgba(28,141,242,0.09); transform: translateY(-1px); }
 .btn-dark { background: #04121F; color: #EAF4FF; }
