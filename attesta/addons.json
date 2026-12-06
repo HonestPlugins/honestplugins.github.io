@@ -5,34 +5,34 @@
       "id": "facturacion",
       "nombre": "Invoicing",
       "descripcion": "Issue invoices, chase them by email and M-Pesa prompt, and reconcile what comes in against what was billed.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "precio": "KES 4,500 / year",
       "disponible": true,
       "comprar": "https://honestplugins.github.io/attesta.html",
       "package": "https://178-162-254-12.sslip.io/attesta/descargar?producto=facturacion",
-      "firma": "S8gnGPvfmRF5Kv1kvEGVU9_c2MYRNo2p1DU7DXdSGfFtCbs4yigjFK3AxhKjKIcnxZ4C5R3gkXZyglwp-D6BDw"
+      "firma": "8ySMiEZKuRrhLfdeulG5madld1MLK5P_REw7iLP-CqfD8rv2C-z9uWaHY3rL2dhxl_tJGCPQwelfogWWKugNBg"
     },
     {
       "id": "desembolsos",
       "nombre": "Payouts",
       "descripcion": "Automatic refunds and supplier payments over M-Pesa B2C. Safaricom charges its own B2C fee per payment from your funded account.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "precio": "KES 5,000 / year",
       "disponible": true,
       "comprar": "https://honestplugins.github.io/attesta.html",
       "package": "https://178-162-254-12.sslip.io/attesta/descargar?producto=desembolsos",
-      "firma": "e0AiPToG92pR4wbckGin3gPkGTFKydBYf8warqIsGXuukKlbtezhd52ozJCCgUXiV8vMmnD1dUgQMQzPATGuAw"
+      "firma": "B3svvZwdRBt5oBhILJLCQV_-5BD6oL-ZflnlPkj3gQJdTXRYRqxAsdbsh-Rv8uuqkutOP0h54uN9mhRIwT1cAQ"
     },
     {
       "id": "recurrentes",
       "nombre": "Recurring payments",
       "descripcion": "Instalments and subscriptions through scheduled STK prompts.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "precio": "KES 6,000 / year",
       "disponible": true,
       "comprar": "https://honestplugins.github.io/attesta.html",
       "package": "https://178-162-254-12.sslip.io/attesta/descargar?producto=recurrentes",
-      "firma": "WxfNPMC7hcLQ-kkK9QOK_ujQ3B60cs2wmNvVEXs_n8ioCa_6xCzUD_P2yZESaWiyUxPkJeQjQhlzNEV3f_zxAg"
+      "firma": "u661h6FcofZVW3RRyw1RUAvGzwt32LaY7bg4FK0K5hGsM2zpHAKpNZf1D1tYTMsCEwZwLLKLOuhJxCPq7m6QAw"
     },
     {
       "id": "antifraude",
