@@ -16,12 +16,12 @@
       "id": "desembolsos",
       "nombre": "Payouts",
       "descripcion": "Automatic refunds and supplier payments over M-Pesa B2C. Safaricom charges its own B2C fee per payment from your funded account.",
-      "version": "0.0.0",
+      "version": "1.0.0",
       "precio": "KES 5,000 / year",
-      "disponible": false,
+      "disponible": true,
       "comprar": "https://honestplugins.github.io/attesta.html",
       "package": "https://178-162-254-12.sslip.io/attesta/descargar?producto=desembolsos",
-      "firma": ""
+      "firma": "pX7x-PLZhwvRu6_iREJ6vHODfwHc-0VtJ62y-wh2At2rC0J0CTzQnTVFxwrHP8CjAzJqFN2muLL7VBC5BCEeAw"
     },
     {
       "id": "recurrentes",

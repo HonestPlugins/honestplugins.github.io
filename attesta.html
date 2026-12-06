@@ -23,7 +23,7 @@
        node bin/licencia.mjs emitir, tras ver el pago en el movil.
        Precios: data-base del div#builder (Pro) y data-price de cada
        casilla. Si cambias uno, cambia tambien addons.json.
-       Desembolsos sigue disabled hasta tener los certificados B2C.
+       Desembolsos usa la credencial que genera el portal de Daraja (sin .cer).
      ═══════════════════════════════════════════════════════════════ -->
 <script type="application/ld+json">
 {
@@ -251,13 +251,13 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="0" data-name="Disbursements" disabled>
+          <input type="checkbox" data-price="5000" data-name="Disbursements">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Disbursements</h3>
-            <span class="cost">KES 5,000 / year · opening soon</span>
+            <span class="cost">KES 5,000 / year</span>
             <p class="desc">Automatic refunds and payouts to suppliers, over M-Pesa B2C. Safaricom charges its own B2C fee on each payout, from your funded account.</p>
-            <p class="tag"><span class="stamp on-dark build">Soon</span></p>
+            <p class="tag"><span class="stamp on-dark pass">Ready</span></p>
           </div>
         </label>
 
