@@ -301,7 +301,13 @@ table.cmp td:first-child { font-size: 1rem; }
 table.cmp.wide { min-width: 52rem; }
 /* Tabla de precios: texto en las tres columnas, nada que centrar. */
 table.cmp.prices { min-width: 46rem; }
-table.cmp.prices th, table.cmp.prices td { text-align: left; width: auto; }
+table.cmp.prices th, table.cmp.prices td { text-align: left; }
+/* La base fija 7.5rem en th:nth-child(2) y (3) con más especificidad: aquí
+   se repite el mismo selector para que la columna de texto no se estreche. */
+table.cmp.prices thead th:nth-child(1) { width: 15rem; }
+table.cmp.prices thead th:nth-child(2) { width: 12rem; text-align: left; }
+table.cmp.prices thead th:nth-child(3) { width: auto; text-align: left; }
+table.cmp.prices td:nth-child(3) { text-align: left; }
 table.cmp.prices td:nth-child(2) { white-space: nowrap; font-family: var(--mono); font-size: 0.95rem; }
 table.cmp.prices tbody tr.mine { background: rgba(92,197,47,0.07); }
 table.cmp.prices tbody tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--green); }
