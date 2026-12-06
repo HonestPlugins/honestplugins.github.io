@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attesta for PrestaShop — M-Pesa payments | Honest Plugins</title>
+<meta name="description" content="M-Pesa for PrestaShop 1.7.8, 8 and 9 through Safaricom's Daraja API. Orders are marked paid only against a real M-Pesa receipt, and payments to your Pay Bill or Till with the order reference are matched automatically. KES 4,900 for the first year.">
+<link rel="canonical" href="https://honestplugins.github.io/attesta-prestashop.html">
+<script>document.documentElement.className+=' js';</script>
+<link rel="stylesheet" href="assets/site.css">
+<!-- ═══════════════════════════════════════════════════════════════
+     VENTA (06/12/2026): mismo pago manual a Pochi que attesta.html.
+       El formulario es el de assets/site.js (bloque 5b); data-product
+       del div#builder cambia el nombre en el correo de Web3Forms.
+       Precio: data-base (igual que el Pro: 4.900 el primer año, luego 6.500).
+       Entrega: el zip de malipo/prestashop (empaquetar.sh) por correo.
+       El modulo NO tiene clave de licencia: lo que se vende es el zip,
+       las actualizaciones y el soporte de 12 meses.
+     ═══════════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://honestplugins.github.io/attesta-prestashop.html#software",
+  "name": "Attesta for PrestaShop",
+  "url": "https://honestplugins.github.io/attesta-prestashop.html",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "PrestaShop payment module",
+  "operatingSystem": "PrestaShop 1.7.8, 8, 9",
+  "areaServed": { "@type": "Country", "name": "Kenya" },
+  "publisher": { "@type": "Organization", "@id": "https://honestplugins.github.io/#org", "name": "Honest Plugins" },
+  "description": "M-Pesa payments for PrestaShop through Safaricom's Daraja API. An order is marked paid only against a real M-Pesa receipt with a matching amount; payments to the Pay Bill or Till with the order reference are matched automatically.",
+  "offers": { "@type": "Offer", "price": "4900", "priceCurrency": "KES" }
+}
+</script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="shell">
+    <a class="lockup" href="index.html">
+      <svg class="mark" viewBox="0 0 64 74" role="img" aria-label="Honest Plugins — home">
+        <defs><clipPath id="hp"><path d="M12 10h40a4 4 0 0 1 4 4v25c0 14-10 22-24 29C18 61 8 53 8 39V14a4 4 0 0 1 4-4Z"/></clipPath></defs>
+        <rect x="19" y="0" width="5.5" height="12" rx="2.75" fill="#2A5580"/>
+        <rect x="39.5" y="0" width="5.5" height="12" rx="2.75" fill="#2A5580"/>
+        <g clip-path="url(#hp)">
+          <rect x="0" y="0" width="32" height="74" fill="#2A5580"/>
+          <rect x="32" y="0" width="32" height="74" fill="#1C8DF2"/>
+          <circle cx="22" cy="28" r="4.5" fill="#1C8DF2" opacity="0.55"/>
+          <circle cx="27" cy="48" r="3" fill="#1C8DF2" opacity="0.4"/>
+        </g>
+        <path d="M17 36.5 26.5 46 47 25.5" fill="none" stroke="#5CC52F" stroke-width="8" stroke-linecap="square"/>
+      </svg>
+      <p class="wordmark">Honest <b>Plugins</b></p>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="entrepo.html">Entrepo</a>
+      <a href="attesta.html" class="is-current">Attesta</a>
+      <a href="aegis.html">Aegis</a>
+      <a href="services.html">Services</a>
+      <a href="guides/index.html">Guides</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="#pricing">See pricing</a>
+    </div>
+  </div>
+</div>
+
+<div class="subnav">
+  <div class="shell">
+    <p class="here">Attesta for PrestaShop</p>
+    <a href="#spec">What it does</a>
+    <a href="#pricing">Price</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+
+<header class="stage short">
+  <div class="shell">
+    <p class="data crumb up up-1"><a href="index.html">Honest Plugins</a> <span>/</span> <a href="attesta.html">Attesta</a> <span>/</span> <span style="color:var(--blue)">PrestaShop</span></p>
+    <div class="hero" style="max-width:44rem">
+      <h1 class="up up-2">M-Pesa for <em>PrestaShop</em>, paid on a real receipt.</h1>
+      <p class="lede up up-3">
+        The same method as Attesta for WooCommerce, as a PrestaShop module. The customer gets the
+        M-Pesa prompt on their phone at checkout, and the order is marked paid only when Safaricom
+        sends a real M-Pesa receipt for the right amount — <b>never on "request accepted"</b>.
+      </p>
+      <div class="hero-cta up up-4">
+        <a class="stamp on-dark pass" href="#pricing">KES 4,900 the first year</a>
+        <span class="stamp on-dark build">PrestaShop 1.7.8 · 8 · 9</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══ SPEC ══════════════════════════════════════════════════ -->
+<section class="band-paper" id="spec">
+  <div class="shell">
+    <p class="data sec-kicker on-paper rv">What it does</p>
+    <h2 class="sec-title rv">Every M-Pesa payment ends up on its order</h2>
+
+    <div class="split rv" style="margin-top:2.25rem">
+      <div>
+        <p class="claim">PrestaShop has no M-Pesa module in its official marketplace today. Attesta fills that gap with the part that matters most: a paid order is one with a receipt, and a payment that arrives late or by another route still finds its order.</p>
+        <p class="meta">
+          <span>Safaricom Daraja API</span>
+          <span>Pay Bill &amp; Till</span>
+          <span>PrestaShop 1.7.8, 8, 9</span>
+          <span>Kenya DPA 2019</span>
+          <span>Version 1.0.0</span>
+        </p>
+      </div>
+      <dl class="spec">
+        <div><dt>Checkout</dt><dd>M-Pesa appears as a payment option. The customer enters their number and approves the STK prompt on their phone.</dd></div>
+        <div><dt>Confirmation</dt><dd>An order is marked paid against a real M-Pesa receipt. If less was paid than the order total, it is flagged as short instead of paid.</dd></div>
+        <div><dt>Duplicates</dt><dd>When Safaricom sends the same result twice, the order is closed once.</dd></div>
+        <div><dt>Reconciliation</dt><dd>If the result never arrives, a scheduled check asks M-Pesa for the outcome instead of leaving the order hanging.</dd></div>
+        <div><dt>Pay Bill &amp; Till</dt><dd>A customer who pays your Pay Bill or Till directly, with the order reference, is matched to the order automatically.</dd></div>
+        <div><dt>Back office</dt><dd>Each order shows its M-Pesa receipt and status. The settings page tests your Daraja keys with Safaricom before you go live.</dd></div>
+        <div><dt>Privacy</dt><dd>Payer phone numbers are masked, in line with Kenya's Data Protection Act 2019. Daraja credentials are stored encrypted in your own database.</dd></div>
+      </dl>
+    </div>
+    <p class="rv" style="margin-top:1.5rem">
+      Running WooCommerce instead? <a href="attesta.html">Attesta for WooCommerce</a> has a free build at WordPress.org.
+    </p>
+  </div>
+</section>
+
+<!-- ══ PRICING ═══════════════════════════════════════════════ -->
+<section class="band-deep" id="pricing">
+  <div class="shell">
+    <p class="data sec-kicker rv">Attesta for PrestaShop</p>
+    <h2 class="sec-title rv">One price, one module</h2>
+    <p class="sec-sub rv">
+      Pay with M-Pesa, send us the code, and we email you the module with the steps to install it.
+    </p>
+
+    <div class="builder rv" id="builder" data-base="4900" data-currency="KES " data-product="Attesta for PrestaShop" data-tag="Module">
+      <div class="addon-list">
+        <div class="addon" style="cursor:default">
+          <div class="box" style="border-color:var(--blue);background:rgba(28,141,242,0.11)">
+            <span class="mark-box" style="background:var(--blue);border-color:var(--blue)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity:1;transform:none"><path d="M3.5 12.5 9 18 20.5 6"/></svg>
+            </span>
+            <h3>Attesta for PrestaShop</h3>
+            <span class="cost"><s>KES 6,500</s> KES 4,900 / year</span>
+            <p class="desc">The module for one shop, with updates and email support for 12 months. Works with PrestaShop 1.7.8, 8 and 9.</p>
+            <p class="launch">Launch price: KES 4,900 for the first year, then KES 6,500 a year.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tally">
+        <div class="plan-tag"><p class="data">Your order</p><span class="pin" id="tally-count">Module</span></div>
+        <div class="tally-rows" id="tally-rows"></div>
+        <div class="tally-total">
+          <span>Per year</span>
+          <span class="amt" id="tally-total">KES 4,900</span>
+        </div>
+        <div class="pochi">
+          <p class="pochi-step"><b>1.</b> Send <b class="pay-amt" data-pay-amount>KES 4,900</b> with M-Pesa: <i>Lipa na M-Pesa → Pochi la Biashara</i>, number <b class="pochi-num">0769 951 723</b>.</p>
+          <p class="pochi-step"><b>2.</b> Fill in the form with the code from your M-Pesa SMS.</p>
+        </div>
+        <form class="form" id="buy-form" novalidate data-sent="Received. We will check the payment and email you the module, usually within a few hours.">
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="sr-only" for="buy-code">M-Pesa code</label>
+          <input id="buy-code" type="text" name="mpesa_code" required pattern="[A-Za-z0-9]{10}" maxlength="10" autocomplete="off" spellcheck="false" placeholder="M-Pesa code, e.g. TKA1B2C3D4">
+          <label class="sr-only" for="buy-phone">Phone number that paid</label>
+          <input id="buy-phone" type="tel" name="phone" required minlength="9" maxlength="16" autocomplete="tel" placeholder="Phone number that paid">
+          <label class="sr-only" for="buy-email">Email</label>
+          <input id="buy-email" type="email" name="email" required autocomplete="email" placeholder="Email: the module is sent here">
+          <label class="sr-only" for="buy-name">Business name</label>
+          <input id="buy-name" type="text" name="business" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Business name">
+          <label class="sr-only" for="buy-renew">PrestaShop version</label>
+          <input id="buy-renew" type="text" name="prestashop_version" maxlength="20" autocomplete="off" spellcheck="false" placeholder="PrestaShop version, e.g. 8.1 (optional)">
+          <button class="btn btn-solid" type="submit">Send payment details</button>
+          <p class="form-status" id="buy-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="note">We check each payment by hand and email you the module, usually within a few hours and always within one business day. Updates and support last 12 months; the module keeps taking payments after that, and renewing brings the next year of updates and support.</p>
+        <p class="note"><b>Safaricom paperwork is included.</b> We walk you through go-live with Safaricom and do the paperwork with you, on your own Daraja account, so the production keys stay yours. You pay only this subscription plus the usual M-Pesa tariff Safaricom charges on the payments you receive.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="contact has-form" id="contact">
+  <div class="shell">
+    <div>
+      <p class="data">Kenya · M-Pesa</p>
+      <h2>Ask before you buy</h2>
+      <p>Ask about your setup before you pay — your PrestaShop version, a Pay Bill versus a Till, or getting M-Pesa working on a store that already exists. You get a real answer.</p>
+    </div>
+
+    <form class="form" id="contact-form" method="POST">
+      <div class="form-row">
+        <label><span>Name</span><input type="text" name="name" required placeholder="Your name"></label>
+        <label><span>Email</span><input type="email" name="email" required placeholder="you@company.com"></label>
+      </div>
+      <label><span>What about</span>
+        <select name="product">
+          <option selected>Attesta for PrestaShop — question about my setup</option>
+          <option>Attesta — question about my setup</option>
+          <option>Attesta — question about buying Pro</option>
+          <option>Entrepo — wholesale &amp; VAT</option>
+          <option>Aegis — security &amp; cleanup</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label><span>Message</span><textarea name="message" required placeholder="Which PrestaShop version? Pay Bill or Till?"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+      <div class="form-foot">
+        <button class="btn btn-dark" type="submit">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="form-note">Your address is used to reply, nothing else. No list, no sequence.</p>
+      <noscript><p>This form needs JavaScript enabled to send.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="shell">
+    <p class="data"><a href="index.html">Honest Plugins</a> — WordPress &amp; WooCommerce</p>
+    <p class="data"><a href="entrepo.html">Entrepo</a> · <a href="aegis.html">Aegis Security</a></p>
+    <p class="data">
+      <a href="terms.html">Terms of sale</a> ·
+      <a href="refunds.html">Refund policy</a> ·
+      <a href="privacy.html">Privacy</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -427,6 +427,8 @@
 
     var BASE = Number(root.dataset.base || 0);
     var CUR = root.dataset.currency || '$';
+    /* attesta-prestashop.html vende otro producto con el mismo formulario */
+    var NAME = root.dataset.product || 'Attesta Pro';
     var rows = document.getElementById('tally-rows');
     var totalEl = document.getElementById('tally-total');
     var countEl = document.getElementById('tally-count');
@@ -454,7 +456,7 @@
       }
 
       var frag = document.createDocumentFragment();
-      frag.appendChild(line('Attesta Pro', BASE));
+      frag.appendChild(line(NAME, BASE));
       picked.forEach(function (i) {
         var price = Number(i.dataset.price || 0);
         total += price;
@@ -466,7 +468,7 @@
         el.textContent = money(total);
       });
       countEl.textContent = picked.length === 0
-        ? T.soloPro
+        ? (root.dataset.tag || T.soloPro)
         : picked.length + (picked.length === 1 ? T.unAddon : T.variosAddons);
 
       var prev = Number(totalEl.dataset.value || total);
@@ -506,6 +508,8 @@
     var status = document.getElementById('buy-status');
     var button = form.querySelector('button[type="submit"]');
     var CUR = root.dataset.currency || '';
+    var NAME = root.dataset.product || 'Attesta Pro';
+    var SENT = form.dataset.sent || T.compraEnviada;
 
     function say(text, kind) {
       status.textContent = text;
@@ -516,7 +520,7 @@
       e.preventDefault();
 
       if (form.querySelector('input[name="botcheck"]').checked) {
-        say(T.compraEnviada, 'ok');
+        say(SENT, 'ok');
         form.reset();
         return;
       }
@@ -536,11 +540,11 @@
       );
       var total = Number(document.getElementById('tally-total').dataset.value || root.dataset.base || 0);
 
-      data.products = ['Attesta Pro (' + CUR + Number(root.dataset.base || 0).toLocaleString('en-US') + ')'].concat(picked).join(', ');
+      data.products = [NAME + ' (' + CUR + Number(root.dataset.base || 0).toLocaleString('en-US') + ')'].concat(picked).join(', ');
       data.total = CUR + total.toLocaleString('en-US');
       data.language = IDIOMA;
       data.access_key = CONTACT.ACCESS_KEY;
-      data.subject = 'Attesta purchase — Pochi — ' + data.total + ' — ' + data.business;
+      data.subject = NAME + ' purchase — Pochi — ' + data.total + ' — ' + data.business;
       data.from_name = 'Attesta checkout';
 
       button.disabled = true;
@@ -555,7 +559,7 @@
         .then(function (r) {
           if (r.success) {
             form.reset();
-            say(T.compraEnviada, 'ok');
+            say(SENT, 'ok');
           } else {
             say((r.message || 'Error') + T.errorServidor, 'bad');
           }

@@ -66,6 +66,9 @@ features, never to the runtime of what was already configured.
 
 - [Product page](https://honestplugins.github.io/attesta.html): specification,
   free-versus-Pro table, and an interactive add-on price builder.
+- [Attesta for PrestaShop](https://honestplugins.github.io/attesta-prestashop.html):
+  the same receipt-based method as a PrestaShop module (1.7.8, 8 and 9),
+  KES 4,900 for the first year, then KES 6,500 a year, paid to Pochi la Biashara.
 - [M-Pesa plugins compared by reading the code](https://honestplugins.github.io/compare-mpesa-plugins.html):
   every Kenyan M-Pesa plugin in the WordPress directory, including where the
   others are the better choice.
