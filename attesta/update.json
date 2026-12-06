@@ -1,10 +1,10 @@
 {
   "_comentario": "Manifiesto de actualizaciones del build de PAGO de Attesta. Lo lee Attesta_Updater a traves de la cabecera Update URI del plugin. El build gratuito NO lo usa: ese lo actualiza WordPress.org. La clave NO viaja en la URL: el plugin la manda en una cabecera Authorization, porque nginx registra la URI entera y la licencia de cada cliente acabaria en el log de acceso. El campo firma es la firma Ed25519 del zip, que el plugin comprueba ANTES de instalar; sin ella no instala. Se saca con: node bin/licencia.mjs firmar <zip>. Para publicar una version nueva: subir el zip al servidor de entregas y subir aqui el numero de version; hasta que ese numero suba, nadie recibe aviso.",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "requires": "6.4",
   "requires_php": "7.4",
   "tested": "7.2",
   "url": "https://honestplugins.github.io/attesta.html",
   "package": "https://178-162-254-12.sslip.io/attesta/descargar?producto=pro",
-  "firma": "8VgOcy61tBPveTq6_u8qg6ZFc8yHOvQk-fF-tER_1s0lv98Awpih0Dr7aBNPXg4OFkuYdBczOqiGdBDL05WLDg"
+  "firma": "Dpo5kbeU6v8VSefYJNfZdfkLMDBp8VMLNdDcJUxl122w2AyyhZCEED6J0xgb-dTy1Ki2EvO1WPyFrCpPLl_JBw"
 }

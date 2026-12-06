@@ -450,6 +450,11 @@ table.cmp tr[hidden] { display: none; }
 .prose ul, .prose ol { margin: 0; padding-left: 1.35rem; }
 .prose li { margin-top: 0.6rem; line-height: 1.6; }
 .prose li::marker { color: var(--blue-deep); }
+/* Tablas dentro de una guía (códigos de M-Pesa): desplazables en móvil. */
+.prose .table-wrap { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+.prose th { text-align: left; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-soft); font-weight: 400; padding: 0 0.9rem 0.6rem 0; border-bottom: 2px solid var(--paper-ink); }
+.prose td { vertical-align: top; padding: 0.75rem 0.9rem 0.75rem 0; border-bottom: 1px solid var(--paper-rule); }
 .prose strong { font-weight: 600; }
 .prose code {
   font-family: var(--mono); font-size: 0.86em;

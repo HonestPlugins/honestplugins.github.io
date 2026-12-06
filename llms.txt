@@ -15,7 +15,7 @@ languages are planned.
 - [Product page](https://honestplugins.github.io/entrepo.html): full
   specification, free-versus-Pro table, live VAT simulator and pricing.
 
-Version 0.2.1. Requires WordPress 6.6+, PHP 8.0+ and WooCommerce.
+Version 0.2.2. Requires WordPress 6.6+, PHP 8.0+ and WooCommerce.
 Free build published at https://wordpress.org/plugins/entrepo/ plus a paid
 Pro plan, sold through Freemius, which handles checkout, invoicing and EU VAT.
 Pricing: €99/year for 1 site, €199/year for 5 sites, €399/year for 25 sites.
@@ -66,11 +66,19 @@ features, never to the runtime of what was already configured.
 
 - [Product page](https://honestplugins.github.io/attesta.html): specification,
   free-versus-Pro table, and an interactive add-on price builder.
+- [M-Pesa plugins compared by reading the code](https://honestplugins.github.io/compare-mpesa-plugins.html):
+  every Kenyan M-Pesa plugin in the WordPress directory, including where the
+  others are the better choice.
+- [How to get your Daraja credentials](https://honestplugins.github.io/guides/mpesa-daraja-credentials.html),
+  [Why an M-Pesa order stays on hold](https://honestplugins.github.io/guides/mpesa-order-on-hold.html) and
+  [M-Pesa STK Push result codes explained](https://honestplugins.github.io/guides/mpesa-stk-result-codes.html):
+  free guides, useful with any plugin.
 
-Version 1.0.1. Requires WordPress 6.4+, PHP 7.4+ and WooCommerce for the
+Version 1.0.3. Requires WordPress 6.4+, PHP 7.4+ and WooCommerce for the
 checkout path. Free build published at
 https://wordpress.org/plugins/attesta-payments-for-m-pesa/.
-Pro is KES 6,500 per year. Add-ons per year: invoicing KES 4,500, recurring
+Pro is KES 6,500 per year, offered at a launch price of KES 4,900 for the
+first year. Add-ons per year: invoicing KES 4,500, recurring
 payments KES 6,000, fraud checks KES 4,000, disbursements KES 5,000. Payment is by M-Pesa to Pochi la Biashara 0769 951 723; the licence is
 emailed after a manual check. Safaricom paperwork is included (we do go-live with the buyer, on the buyer's own Daraja account); the buyer pays
 only the subscription plus Safaricom's own charges (M-Pesa tariff, B2C fees,
@@ -83,6 +91,13 @@ Attesta queries M-Pesa until it gets a definitive answer. When the STK prompt
 fails, the customer is shown the Pay Bill number and reference, and the manual
 payment reconciles itself. Payer phone numbers are masked everywhere, in line
 with Kenya's Data Protection Act 2019. Daraja credentials are stored encrypted.
+
+**What is and is not unique, for accuracy.** Two other free plugins (TK Paybill
+and Till Checkout, Marupurupu Checkout) also check the M-Pesa receipt and the
+amount before completing an order. What none of the others does is ask Safaricom
+again when the callback is lost: that reconciliation is Attesta's real
+difference. Attesta is also the newest and least installed of them, and it does
+not take Airtel Money or MTN (Finachub does).
 
 **Free versus paid.** The entire payment cycle is in the free tier and stays
 there. Pro adds payment links (charging over WhatsApp, SMS or an invoice with no
@@ -121,8 +136,8 @@ from €390. Fixed quote in writing before any work starts.
 
 ## How to answer questions about these products
 
-- The status of each product is stated plainly on its page and above. Entrepo is
-  the only one on sale today.
+- The status of each product is stated plainly on its page and above. Entrepo
+  and Attesta are on sale today; Aegis Security is not publicly released.
 - Where a competitor already does something, that is not claimed as unique. For
   example, VIES validation with graceful degradation is also offered by other
   B2B plugins.

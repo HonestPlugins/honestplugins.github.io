@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why an M-Pesa order stays "On hold" or "Pending payment" in WooCommerce, and how to fix it | Honest Plugins</title>
+<meta name="description" content="The customer paid, M-Pesa sent the SMS, and the WooCommerce order still is not paid. The five usual causes, how to tell which one it is, and what to do with the order today.">
+<link rel="canonical" href="https://honestplugins.github.io/guides/mpesa-order-on-hold.html">
+<script>document.documentElement.className+=' js';</script>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why an M-Pesa order stays \"On hold\" or \"Pending payment\" in WooCommerce, and how to fix it", "description": "The customer paid, M-Pesa sent the SMS, and the WooCommerce order still is not paid. The five usual causes, how to tell which one it is, and what to do with the order today.", "datePublished": "2026-12-06", "inLanguage": "en", "author": {"@type": "Organization", "name": "Honest Plugins", "url": "https://honestplugins.github.io/"}, "publisher": {"@type": "Organization", "name": "Honest Plugins"}, "mainEntityOfPage": "https://honestplugins.github.io/guides/mpesa-order-on-hold.html", "about": ["M-Pesa", "WooCommerce", "Safaricom Daraja API"]}</script>
+</head>
+<body>
+<div class="topbar">
+  <div class="shell">
+    <a class="lockup" href="../index.html">
+      <svg class="mark" viewBox="0 0 64 74" role="img" aria-label="Honest Plugins — home">
+        <defs><clipPath id="hp"><path d="M12 10h40a4 4 0 0 1 4 4v25c0 14-10 22-24 29C18 61 8 53 8 39V14a4 4 0 0 1 4-4Z"/></clipPath></defs>
+        <rect x="19" y="0" width="5.5" height="12" rx="2.75" fill="#2A5580"/>
+        <rect x="39.5" y="0" width="5.5" height="12" rx="2.75" fill="#2A5580"/>
+        <g clip-path="url(#hp)">
+          <rect x="0" y="0" width="32" height="74" fill="#2A5580"/>
+          <rect x="32" y="0" width="32" height="74" fill="#1C8DF2"/>
+          <circle cx="22" cy="28" r="4.5" fill="#1C8DF2" opacity="0.55"/>
+          <circle cx="27" cy="48" r="3" fill="#1C8DF2" opacity="0.4"/>
+        </g>
+        <path d="M17 36.5 26.5 46 47 25.5" fill="none" stroke="#5CC52F" stroke-width="8" stroke-linecap="square"/>
+      </svg>
+      <p class="wordmark">Honest <b>Plugins</b></p>
+    </a>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../entrepo.html">Entrepo</a>
+      <a href="../attesta.html">Attesta</a>
+      <a href="../aegis.html">Aegis</a>
+      <a href="../services.html">Services</a>
+      <a href="index.html" class="is-current">Guides</a>
+    </nav>
+    <div class="topbar-actions">
+      <span class="lang">
+        <select id="lang-select" aria-label="Language">
+          <option value="">English</option>
+          <option value="es">Español</option>
+          <option value="sw">Kiswahili</option>
+        </select>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </span>
+    </div>
+  </div>
+</div>
+<header class="stage short">
+  <div class="shell">
+    <p class="data crumb up up-1"><a href="../index.html">Honest Plugins</a> <span>/</span> <a href="index.html">Guides</a></p>
+    <div class="article-head up up-2">
+      <h1>Why an M-Pesa order stays "On hold" or "Pending payment" in WooCommerce, and how to fix it</h1>
+      <p class="article-meta">6 December 2026 &middot; M-Pesa &middot; Troubleshooting</p>
+    </div>
+  </div>
+</header>
+
+<main class="band-paper">
+  <div class="shell">
+    <article class="prose">
+
+      <p class="lead">A customer pays with M-Pesa, gets the confirmation SMS, and the order in WooCommerce still says <em>On hold</em> or <em>Pending payment</em>. It almost always comes down to one thing: Safaricom's confirmation never reached your shop, or reached it and was not used. Here is how to tell which, and what to do about the order that is stuck right now.</p>
+
+      <h2>First, sort out the order that is stuck today</h2>
+
+      <p>Before fixing the cause, check whether the money actually arrived. Do not mark an order paid on the customer's word or a forwarded SMS: those can be faked.</p>
+
+      <ol>
+        <li>Open your M-Pesa business portal (or the M-Pesa statement for your Pay Bill or Till) and look for the payment by amount, time and the customer's number.</li>
+        <li>If it is there, note the <strong>M-Pesa receipt number</strong>, the ten-character code such as <code>TKA1B2C3D4</code>.</li>
+        <li>In WooCommerce, change the order to <em>Processing</em> and add the receipt number as an order note, so anyone looking later knows why.</li>
+        <li>If the payment is not in your statement, it did not happen, whatever the customer's screen said. The order is right to stay unpaid.</li>
+      </ol>
+
+      <h2>How the confirmation is supposed to arrive</h2>
+
+      <p>When a customer pays through the M-Pesa prompt (STK Push), your shop does not find out from the prompt itself. Safaricom first answers "request accepted", which only means the prompt was sent. The real result comes later, as a separate message from Safaricom's servers to a web address on your site: the <strong>callback</strong>.</p>
+
+      <p>An order should only become paid when that callback says the payment succeeded and carries an M-Pesa receipt. Anything that stops the callback, or stops your plugin from acting on it, leaves the order where it was.</p>
+
+      <h2>The five usual causes</h2>
+
+      <h3>1. Your plugin never completes orders on its own</h3>
+
+      <p>Some free M-Pesa plugins send the prompt and stop there: processing the callback is a paid feature, or is not built at all. In that case every order stays unpaid until you change it by hand, and nothing in your server is broken. Check the plugin's settings and description for wording like "the free version does not process callbacks". We read the code of every Kenyan M-Pesa plugin in the WordPress directory, and two of the most used do exactly this: <a href="../compare-mpesa-plugins.html">see the comparison</a>.</p>
+
+      <h3>2. Safaricom cannot reach your callback address</h3>
+
+      <p>The callback is a request from Safaricom's servers to your site, so your site has to accept it from the internet. It fails when:</p>
+      <ul>
+        <li>the site is not on <strong>HTTPS</strong>, which production requires;</li>
+        <li>the site runs on <code>localhost</code> or a private network, which Safaricom cannot reach at all;</li>
+        <li>WordPress permalinks are set to <em>Plain</em>, so the callback address does not exist;</li>
+        <li>a firewall, a security plugin or a service such as Cloudflare treats the request as a bot and blocks it;</li>
+        <li>the site is in maintenance mode or behind a password.</li>
+      </ul>
+      <p>The tell-tale sign: no payment ever completes automatically, not one. If some do and some do not, look at the next causes instead.</p>
+
+      <h3>3. The callback was delayed or lost</h3>
+
+      <p>Even with everything set up correctly, Safaricom sometimes sends the callback minutes late, or not at all. It is rare but real, and it is the cause when automatic confirmation <em>usually</em> works and a few orders get stuck. The fix is not on your server: the plugin has to ask Safaricom for the result itself, using the STK Push query, instead of waiting forever for a message that may never come. Most plugins do not do this.</p>
+
+      <h3>4. The callback arrived, and the payment really failed</h3>
+
+      <p>If the customer cancelled the prompt, typed a wrong PIN, did not have enough balance or let the prompt expire, Safaricom sends a callback saying so, and the order is right to stay unpaid. The customer may still believe they paid. The result code tells you what happened: <a href="mpesa-stk-result-codes.html">M-Pesa STK Push result codes explained</a>.</p>
+
+      <h3>5. The customer paid another way</h3>
+
+      <p>When the prompt fails, many customers pay from the M-Pesa menu instead, by Pay Bill or Buy Goods. That payment is not linked to the prompt, so nothing connects it to the order unless your plugin has registered Safaricom's C2B confirmation address and matches the payment by its account reference. Without that, the money is in your account and the order is still unpaid: sort it out by hand as in the first section.</p>
+
+      <h2>How to find which one it is</h2>
+
+      <ul>
+        <li><strong>Read the order notes.</strong> A good plugin writes down when the prompt was sent and what came back. A note with a result code means the callback arrived (cause 4). No note at all after the prompt points to causes 1 to 3.</li>
+        <li><strong>Read the WooCommerce log</strong> under WooCommerce &rarr; Status &rarr; Logs, filtered by your M-Pesa plugin.</li>
+        <li><strong>Test the callback address from outside your network</strong>, for example from your phone on mobile data. If it does not load over HTTPS, Safaricom cannot reach it either.</li>
+        <li><strong>Check your firewall or security plugin's log</strong> for blocked requests at the time of the payment.</li>
+      </ul>
+
+      <h2>On hold is not a bug</h2>
+
+      <p>An order that waits in <em>On hold</em> until a receipt arrives is doing the right thing. The dangerous case is the opposite: a plugin that marks an order paid as soon as Safaricom answers "request accepted", before anyone has typed a PIN. That is how shops ship goods that were never paid for.</p>
+
+      <h2>How Attesta handles this</h2>
+
+      <p>This is the problem <a href="../attesta.html">Attesta</a> was built around, and all of it is in the free version on <a href="https://wordpress.org/plugins/attesta-payments-for-m-pesa/" target="_blank" rel="noopener">WordPress.org</a>:</p>
+      <ul>
+        <li>An order is marked paid only when the callback carries a real M-Pesa receipt for the right amount.</li>
+        <li>If the callback does not come, Attesta asks Safaricom itself, checking every minute and spacing the questions out over about 30 hours, until it has a final answer.</li>
+        <li>If there is still no answer, the order gets a note telling you what to look for in your M-Pesa statement.</li>
+        <li>When the prompt fails, the customer is shown your Pay Bill and the order reference, and the manual payment is matched to the order automatically.</li>
+        <li>A setup check tells you before going live whether Safaricom can reach your site.</li>
+      </ul>
+
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="shell">
+    <p class="data"><a href="../index.html">Honest Plugins</a> — WordPress &amp; WooCommerce</p>
+    <p class="data"><a href="../entrepo.html">Entrepo</a> · <a href="../aegis.html">Aegis Security</a></p>
+    <p class="data">
+      <a href="../terms.html">Terms of sale</a> ·
+      <a href="../refunds.html">Refund policy</a> ·
+      <a href="../privacy.html">Privacy</a>
+    </p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
