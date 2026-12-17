@@ -16,13 +16,17 @@
      CAMBIAR ANTES DE PUBLICAR:
        El formulario se configura en assets/site.js (constante CONTACT).
        "WPORG_Attesta"           → URL del repositorio cuando se publique
-     COMPRA (06/12/2026): pago MANUAL a Pochi la Biashara 0769 951 723.
-       El cliente envia el total y rellena #buy-form con el codigo de
-       M-Pesa; assets/site.js lo manda a Web3Forms (el mismo correo que
-       el formulario de contacto). La licencia se emite a mano con
-       node bin/licencia.mjs emitir, tras ver el pago en el movil.
+     COMPRA (17/12/2026): por PAYSTACK, automatica. #buy-form hace POST a
+       /attesta/comprar en el servidor de ventas, que cobra (M-Pesa o
+       tarjeta), emite la licencia firmada y la manda por correo. Nada
+       se revisa a mano. Sustituye al pago manual a Pochi la Biashara.
+       Los ANADIDOS viajan en #buy-addons, que site.js rehace en cada
+       render con el data-id de cada casilla. Del navegador solo sale la
+       lista de ids: el PRECIO lo pone servidor/ventas.mjs con su propia
+       tabla, asi que editar un data-price aqui no cambia lo que se cobra.
        Precios: data-base del div#builder (Pro) y data-price de cada
-       casilla. Si cambias uno, cambia tambien addons.json.
+       casilla. Si cambias uno, cambialo en addons.json Y en ventas.mjs
+       (GET /attesta/precios ensena lo que cobra el servidor).
        Desembolsos usa la credencial que genera el portal de Daraja (sin .cer).
      ═══════════════════════════════════════════════════════════════ -->
 <script type="application/ld+json">
@@ -255,7 +259,7 @@
         </div>
 
         <label class="addon">
-          <input type="checkbox" data-price="4500" data-name="Invoicing">
+          <input type="checkbox" data-id="facturacion" data-price="4500" data-name="Invoicing">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Invoicing</h3>
@@ -266,10 +270,10 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="5000" data-name="Disbursements">
+          <input type="checkbox" data-id="desembolsos" data-price="5000" data-name="Payouts">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
-            <h3>Disbursements</h3>
+            <h3>Payouts</h3>
             <span class="cost">KES 5,000 / year</span>
             <p class="desc">Refund an order from WooCommerce's own Refund button, always to the number that paid, and pay suppliers or staff from a saved list. Every payout is confirmed, held to a daily limit and recorded with its M-Pesa receipt; one with no answer is checked, never sent twice. Nothing to build or hire a developer for, and it is updated when Safaricom changes its API. Safaricom charges its own B2C fee on each payout, from your funded account.</p>
             <p class="tag"><span class="stamp on-dark pass">Ready</span></p>
@@ -277,7 +281,7 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="6000" data-name="Recurring payments">
+          <input type="checkbox" data-id="recurrentes" data-price="6000" data-name="Recurring payments">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Recurring payments</h3>
@@ -288,7 +292,7 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="4000" data-name="Fraud checks">
+          <input type="checkbox" data-id="antifraude" data-price="4000" data-name="Fraud checks">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Fraud checks</h3>
@@ -307,26 +311,17 @@
           <span>Per year</span>
           <span class="amt" id="tally-total">KES 4,900</span>
         </div>
-        <div class="pochi">
-          <p class="pochi-step"><b>1.</b> Send <b class="pay-amt" data-pay-amount>KES 4,900</b> with M-Pesa: <i>Lipa na M-Pesa → Pochi la Biashara</i>, number <b class="pochi-num">0769 951 723</b>.</p>
-          <p class="pochi-step"><b>2.</b> Fill in the form with the code from your M-Pesa SMS.</p>
-        </div>
-        <form class="form" id="buy-form" novalidate>
-          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="sr-only" for="buy-code">M-Pesa code</label>
-          <input id="buy-code" type="text" name="mpesa_code" required pattern="[A-Za-z0-9]{10}" maxlength="10" autocomplete="off" spellcheck="false" placeholder="M-Pesa code, e.g. TKA1B2C3D4">
-          <label class="sr-only" for="buy-phone">Phone number that paid</label>
-          <input id="buy-phone" type="tel" name="phone" required minlength="9" maxlength="16" autocomplete="tel" placeholder="Phone number that paid">
+        <form class="form" id="buy-form" method="post" action="https://178-162-254-12.sslip.io/attesta/comprar">
+          <input type="hidden" name="addons" id="buy-addons" value="">
           <label class="sr-only" for="buy-email">Email</label>
           <input id="buy-email" type="email" name="email" required autocomplete="email" placeholder="Email: your licence is sent here">
           <label class="sr-only" for="buy-name">Business name</label>
-          <input id="buy-name" type="text" name="business" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Business name: written into your licence">
+          <input id="buy-name" type="text" name="nombre" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Business name: written into your licence">
           <label class="sr-only" for="buy-renew">Renewing? Your current licence key</label>
-          <input id="buy-renew" type="text" name="renewal_key" autocomplete="off" spellcheck="false" placeholder="Renewing? Paste your current key (optional)">
-          <button class="btn btn-solid" type="submit">Send payment details</button>
-          <p class="form-status" id="buy-status" role="status" aria-live="polite"></p>
+          <input id="buy-renew" type="text" name="renueva" autocomplete="off" spellcheck="false" placeholder="Renewing? Paste your current key (optional)">
+          <button class="btn btn-solid" type="submit">Pay <span data-pay-amount>KES 4,900</span></button>
         </form>
-        <p class="note">We check each payment by hand and email your licence key, usually within a few hours and always within one business day. The licence lasts 12 months. When it ends, your site keeps taking payments as the free build until you renew. Renewing early adds the year to your current end date, so you lose no days.</p>
+        <p class="note">You pay with <b>M-Pesa or card</b> through Paystack. Your licence key appears on screen and is emailed the moment the payment clears, together with the download. The licence lasts 12 months. When it ends, your site keeps taking payments as the free build until you renew. Renewing early adds the year to your current end date, so you lose no days.</p>
         <p class="note"><b>Safaricom paperwork is included.</b> We walk you through go-live with Safaricom and do the paperwork with you, on your own Daraja account, so the production keys stay yours. You pay only this subscription plus whatever Safaricom itself charges your account: the usual M-Pesa tariff on payments you receive, the B2C fee on each payout, and a small fee per fraud check.</p>
       </aside>
     </div>

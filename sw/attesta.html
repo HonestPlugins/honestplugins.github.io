@@ -215,7 +215,7 @@
         </div>
 
         <label class="addon">
-          <input type="checkbox" data-price="4500" data-name="Ankara">
+          <input type="checkbox" data-id="facturacion" data-price="4500" data-name="Ankara">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Ankara</h3>
@@ -226,7 +226,7 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="5000" data-name="Malipo ya kutoka">
+          <input type="checkbox" data-id="desembolsos" data-price="5000" data-name="Malipo ya kutoka">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Malipo ya kutoka</h3>
@@ -237,7 +237,7 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="6000" data-name="Malipo ya kila mara">
+          <input type="checkbox" data-id="recurrentes" data-price="6000" data-name="Malipo ya kila mara">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Malipo ya kila mara</h3>
@@ -248,7 +248,7 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="4000" data-name="Uhakiki dhidi ya udanganyifu">
+          <input type="checkbox" data-id="antifraude" data-price="4000" data-name="Uhakiki dhidi ya udanganyifu">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Uhakiki dhidi ya udanganyifu</h3>
@@ -267,26 +267,17 @@
           <span>Kwa mwaka</span>
           <span class="amt" id="tally-total">KES 4,900</span>
         </div>
-        <div class="pochi">
-          <p class="pochi-step"><b>1.</b> Tuma <b class="pay-amt" data-pay-amount>KES 4,900</b> kwa M-Pesa: <i>Lipa na M-Pesa → Pochi la Biashara</i>, namba <b class="pochi-num">0769 951 723</b>.</p>
-          <p class="pochi-step"><b>2.</b> Jaza fomu kwa msimbo ulio kwenye SMS ya M-Pesa.</p>
-        </div>
-        <form class="form" id="buy-form" novalidate>
-          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="sr-only" for="buy-code">Msimbo wa M-Pesa</label>
-          <input id="buy-code" type="text" name="mpesa_code" required pattern="[A-Za-z0-9]{10}" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Msimbo wa M-Pesa, mfano TKA1B2C3D4">
-          <label class="sr-only" for="buy-phone">Namba iliyolipa</label>
-          <input id="buy-phone" type="tel" name="phone" required minlength="9" maxlength="16" autocomplete="tel" placeholder="Namba ya simu iliyolipa">
+        <form class="form" id="buy-form" method="post" action="https://178-162-254-12.sslip.io/attesta/comprar">
+          <input type="hidden" name="addons" id="buy-addons" value="">
           <label class="sr-only" for="buy-email">Barua pepe</label>
           <input id="buy-email" type="email" name="email" required autocomplete="email" placeholder="Barua pepe: leseni yako hutumwa hapa">
           <label class="sr-only" for="buy-name">Jina la biashara</label>
-          <input id="buy-name" type="text" name="business" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Jina la biashara: huandikwa kwenye leseni">
+          <input id="buy-name" type="text" name="nombre" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Jina la biashara: huandikwa kwenye leseni">
           <label class="sr-only" for="buy-renew">Unahuisha? Ufunguo wako wa sasa</label>
-          <input id="buy-renew" type="text" name="renewal_key" autocomplete="off" spellcheck="false" placeholder="Unahuisha? Bandika ufunguo wako (si lazima)">
-          <button class="btn btn-solid" type="submit">Tuma maelezo ya malipo</button>
-          <p class="form-status" id="buy-status" role="status" aria-live="polite"></p>
+          <input id="buy-renew" type="text" name="renueva" autocomplete="off" spellcheck="false" placeholder="Unahuisha? Bandika ufunguo wako (si lazima)">
+          <button class="btn btn-solid" type="submit">Lipa <span data-pay-amount>KES 4,900</span></button>
         </form>
-        <p class="note">Tunakagua kila malipo kwa mkono na kukutumia ufunguo wa leseni kwa barua pepe, mara nyingi ndani ya saa chache na daima ndani ya siku moja ya kazi. Leseni hudumu miezi 12. Ikiisha, tovuti yako inaendelea kupokea malipo kama toleo la bure hadi uhuishe. Kuhuisha mapema huongeza mwaka kwenye tarehe yako ya sasa.</p>
+        <p class="note">Unalipa kwa <b>M-Pesa au kadi</b> kupitia Paystack. Ufunguo wa leseni yako huonekana skrini na kutumwa kwa barua pepe mara malipo yanapothibitishwa, pamoja na upakuaji. Leseni hudumu miezi 12. Ikiisha, tovuti yako inaendelea kupokea malipo kama toleo la bure hadi uhuishe. Kuhuisha mapema huongeza mwaka kwenye tarehe yako ya sasa, kwa hivyo hupotezi siku.</p>
         <p class="note"><b>Taratibu za Safaricom zimejumuishwa.</b> Tunakuongoza katika hatua za kuanza kazi na Safaricom na kufanya taratibu pamoja nawe, kwenye akaunti yako mwenyewe ya Daraja, ili funguo za uzalishaji zibaki zako. Unalipa usajili huu tu pamoja na gharama za Safaricom kwenye akaunti yako: ada ya kawaida ya M-Pesa kwa malipo unayopokea, ada ya B2C kwa kila malipo ya kutoka, na ada ndogo kwa kila uhakiki wa udanganyifu.</p>
       </aside>
     </div>

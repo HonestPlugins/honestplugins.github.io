@@ -216,7 +216,7 @@
         </div>
 
         <label class="addon">
-          <input type="checkbox" data-price="4500" data-name="Facturación">
+          <input type="checkbox" data-id="facturacion" data-price="4500" data-name="Facturación">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Facturación</h3>
@@ -227,7 +227,7 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="5000" data-name="Desembolsos">
+          <input type="checkbox" data-id="desembolsos" data-price="5000" data-name="Desembolsos">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Desembolsos</h3>
@@ -238,7 +238,7 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="6000" data-name="Cobros recurrentes">
+          <input type="checkbox" data-id="recurrentes" data-price="6000" data-name="Cobros recurrentes">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Cobros recurrentes</h3>
@@ -249,7 +249,7 @@
         </label>
 
         <label class="addon">
-          <input type="checkbox" data-price="4000" data-name="Verificación antifraude">
+          <input type="checkbox" data-id="antifraude" data-price="4000" data-name="Verificación antifraude">
           <div class="box">
             <span class="mark-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3.5 12.5 9 18 20.5 6"/></svg></span>
             <h3>Verificación antifraude</h3>
@@ -268,26 +268,17 @@
           <span>Al año</span>
           <span class="amt" id="tally-total">KES 4,900</span>
         </div>
-        <div class="pochi">
-          <p class="pochi-step"><b>1.</b> Envía <b class="pay-amt" data-pay-amount>KES 4,900</b> con M-Pesa: <i>Lipa na M-Pesa → Pochi la Biashara</i>, número <b class="pochi-num">0769 951 723</b>.</p>
-          <p class="pochi-step"><b>2.</b> Rellena el formulario con el código del SMS de M-Pesa.</p>
-        </div>
-        <form class="form" id="buy-form" novalidate>
-          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="sr-only" for="buy-code">Código de M-Pesa</label>
-          <input id="buy-code" type="text" name="mpesa_code" required pattern="[A-Za-z0-9]{10}" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Código de M-Pesa, p. ej. TKA1B2C3D4">
-          <label class="sr-only" for="buy-phone">Teléfono que pagó</label>
-          <input id="buy-phone" type="tel" name="phone" required minlength="9" maxlength="16" autocomplete="tel" placeholder="Teléfono desde el que pagaste">
+        <form class="form" id="buy-form" method="post" action="https://178-162-254-12.sslip.io/attesta/comprar">
+          <input type="hidden" name="addons" id="buy-addons" value="">
           <label class="sr-only" for="buy-email">Correo</label>
           <input id="buy-email" type="email" name="email" required autocomplete="email" placeholder="Correo: aquí te llega la licencia">
           <label class="sr-only" for="buy-name">Nombre del negocio</label>
-          <input id="buy-name" type="text" name="business" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Nombre del negocio: va escrito en la licencia">
+          <input id="buy-name" type="text" name="nombre" required minlength="2" maxlength="80" autocomplete="organization" placeholder="Nombre del negocio: va escrito en la licencia">
           <label class="sr-only" for="buy-renew">¿Renuevas? Tu clave actual</label>
-          <input id="buy-renew" type="text" name="renewal_key" autocomplete="off" spellcheck="false" placeholder="¿Renuevas? Pega tu clave actual (opcional)">
-          <button class="btn btn-solid" type="submit">Enviar datos del pago</button>
-          <p class="form-status" id="buy-status" role="status" aria-live="polite"></p>
+          <input id="buy-renew" type="text" name="renueva" autocomplete="off" spellcheck="false" placeholder="¿Renuevas? Pega tu clave actual (opcional)">
+          <button class="btn btn-solid" type="submit">Pagar <span data-pay-amount>KES 4,900</span></button>
         </form>
-        <p class="note">Comprobamos cada pago a mano y te enviamos la clave por correo, normalmente en unas horas y siempre en un día laborable. La licencia dura 12 meses. Cuando acaba, tu sitio sigue cobrando como la versión gratuita hasta que renuevas. Si renuevas antes, el año se suma a tu fecha de fin: no pierdes días.</p>
+        <p class="note">Pagas con <b>M-Pesa o tarjeta</b> a través de Paystack. La clave de tu licencia aparece en pantalla y te llega por correo en cuanto se confirma el pago, junto con la descarga. La licencia dura 12 meses. Cuando acaba, tu sitio sigue cobrando como la versión gratuita hasta que renuevas. Si renuevas antes, el año se suma a tu fecha de fin: no pierdes días.</p>
         <p class="note"><b>Los trámites con Safaricom van incluidos.</b> Te acompañamos en la puesta en producción con Safaricom y hacemos los trámites contigo, en tu propia cuenta de Daraja, para que las claves de producción sigan siendo tuyas. Solo pagas esta suscripción más lo que Safaricom cobre a tu cuenta: la tarifa normal de M-Pesa por los pagos que recibes, la comisión B2C de cada desembolso y una pequeña tarifa por cada verificación antifraude.</p>
       </aside>
     </div>

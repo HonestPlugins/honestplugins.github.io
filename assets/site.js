@@ -464,6 +464,17 @@
       });
 
       rows.replaceChildren(frag);
+
+      /* Los ids que viajan al servidor de ventas. Se rehacen en CADA render,
+         no al enviar, para que no puedan quedarse viejos. El servidor no se
+         fia de esto para el precio: solo acepta la lista de ids y pone el
+         importe con su propia tabla. */
+      var ocultos = document.getElementById('buy-addons');
+      if (ocultos) {
+        ocultos.value = picked.map(function (i) { return i.dataset.id || ''; })
+          .filter(Boolean).join(',');
+      }
+
       Array.prototype.forEach.call(document.querySelectorAll('[data-pay-amount]'), function (el) {
         el.textContent = money(total);
       });
@@ -496,14 +507,32 @@
     render();
   })();
 
-  /* ── 5b. Compra manual por Pochi la Biashara (attesta.html) ──
-     No hay pasarela: el cliente paga a Pochi y nos manda aquí el
-     código de M-Pesa. Llega por Web3Forms al mismo correo que el
-     formulario de contacto, y la licencia se emite a mano. */
+  /* ── 5b. Compra ──
+     Dos formas, y la diferencia es el atributo action del formulario:
+
+     · CON action (attesta.html): va al servidor de ventas, que cobra por
+       Paystack y emite la licencia solo. Se envía nativamente para que el
+       navegador siga el 303 al checkout y para que la cookie de la compra
+       se guarde como de primera parte.
+     · SIN action (attesta-prestashop.html): no hay pasarela. El cliente paga
+       a Pochi la Biashara y nos manda el código de M-Pesa, que llega por
+       Web3Forms al mismo correo que el formulario de contacto, y la licencia
+       se emite a mano. */
   (function buyForm() {
     var form = document.getElementById('buy-form');
     var root = document.getElementById('builder');
     if (!form || !root) return;
+
+    if (form.getAttribute('action')) {
+      /* Se desactiva el botón DESPUÉS de que arranque el envío (de ahí el
+         setTimeout), para que no se pueda pagar dos veces de un doble clic
+         sin llegar a cancelar el propio envío. */
+      form.addEventListener('submit', function () {
+        var b = form.querySelector('button[type="submit"]');
+        if (b) setTimeout(function () { b.disabled = true; }, 0);
+      });
+      return;
+    }
 
     var status = document.getElementById('buy-status');
     var button = form.querySelector('button[type="submit"]');
